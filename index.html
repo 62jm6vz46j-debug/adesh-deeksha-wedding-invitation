@@ -444,6 +444,22 @@ body{color:#263629}
  @keyframes vine-breathe{from{opacity:.62}to{opacity:.96}}
 }
 
+
+/* Refine the top garland: one balanced, full-width vine instead of repeated tiles */
+.invitation:before{
+  top:0!important;left:12px!important;right:12px!important;
+  height:clamp(76px,11vw,108px)!important;
+  border:0!important;outline:0!important;border-radius:0!important;
+  background-repeat:no-repeat!important;
+  background-position:center top!important;
+  background-size:100% 100%!important;
+  opacity:.88!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 108' fill='none' preserveAspectRatio='none'%3E%3Cpath d='M3 82C42 82 38 28 83 34S121 91 163 72 213 19 260 39 315 91 355 69 405 20 451 39 506 91 546 68 610 25 697 79' stroke='%23a77d39' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M48 64c-18-21-9-35 8-34 8 13 5 25-8 34Zm80 16c-4-23 10-32 25-21-1 15-11 23-25 21Zm78-28c-8-21 5-32 20-23 2 14-6 23-20 23Zm83-3c5-23 22-27 32-11-7 14-18 18-32 11Zm83 22c-6-22 7-32 22-22 1 14-8 23-22 22Zm83-32c8-21 25-22 32-5-9 12-20 15-32 5Zm80 37c-3-22 11-30 25-18-2 14-12 21-25 18Zm77-23c11-19 28-17 32 1-11 10-22 10-32-1Z' stroke='%23a77d39' stroke-width='1.45' stroke-linejoin='round'/%3E%3Cpath d='M56 30c-2 13-5 24-8 34m105-5c-10 7-19 14-27 21m100-28c-8 9-17 17-26 24m112-41c-8 12-17 20-32 24m116 0c-8 10-17 16-29 20m113-49c-7 11-15 20-28 27m111 0c-8 10-17 15-28 20m105-39c-9 10-18 16-29 20' stroke='%23c6a15b' stroke-width='1.2' stroke-linecap='round'/%3E%3Cg fill='%23c6a15b'%3E%3Ccircle cx='48' cy='64' r='2.8'/%3E%3Ccircle cx='128' cy='80' r='2.8'/%3E%3Ccircle cx='206' cy='52' r='2.8'/%3E%3Ccircle cx='289' cy='49' r='2.8'/%3E%3Ccircle cx='375' cy='71' r='2.8'/%3E%3Ccircle cx='458' cy='39' r='2.8'/%3E%3Ccircle cx='538' cy='76' r='2.8'/%3E%3Ccircle cx='615' cy='53' r='2.8'/%3E%3C/g%3E%3C/svg%3E")!important;
+}
+@media(max-width:620px){
+ .invitation:before{left:14px!important;right:14px!important;height:68px!important;background-size:100% 100%!important}
+}
+
 </style>
 </head>
 <body>
