@@ -475,6 +475,56 @@ body{color:#263629}
  .invitation .side-vine{width:22px!important;opacity:.22!important}
 }
 
+
+/* Site-wide finishing pass: crisp event frames, no muddy card shadows */
+.invitation .events{gap:clamp(14px,2.2vw,22px)}
+.invitation .event{
+  border:2px solid rgba(166,126,55,.72)!important;
+  border-radius:18px!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:linear-gradient(145deg,#fbfaf2 0%,#f0f1e5 100%)!important;
+  padding:clamp(25px,3.4vw,34px) clamp(15px,2.5vw,24px)!important;
+}
+.invitation .event:before{content:"✿";color:#a77d39;font-size:.92rem;top:12px;right:14px}
+.invitation .event:hover{transform:translateY(-2px);box-shadow:0 5px 12px rgba(48,64,40,.045)!important}
+.invitation .day-heading{
+  padding:15px 18px;
+  margin-bottom:22px!important;
+  background:linear-gradient(90deg,rgba(221,229,207,.35),rgba(236,239,222,.9),rgba(221,229,207,.35));
+  border-top:1px solid rgba(166,126,55,.58);
+  border-bottom:1px solid rgba(166,126,55,.58);
+}
+.invitation .day-heading:before,.invitation .day-heading:after{background:#a77d39!important;height:1.5px!important}
+.invitation .day-block{margin-top:clamp(42px,5vw,58px)!important}
+.invitation .family,.invitation .venue{
+  border:1.5px solid rgba(166,126,55,.62)!important;
+  border-radius:16px!important;
+  box-shadow:none!important;
+}
+.invitation .venue .directions-button{box-shadow:none!important}
+.invitation .intro:before,.invitation .intro:after,
+.invitation section:before,.invitation section:after,
+.invitation footer:before,.invitation footer:after{opacity:.2!important}
+.invitation .side-vine{opacity:.18!important}
+.invitation:before,.invitation:after{opacity:.24!important}
+@media(max-width:640px){
+ .invitation .events{gap:14px}
+ .invitation .event{border-width:1.75px!important;border-radius:16px!important;padding:24px 16px!important}
+ .invitation .day-heading{padding:13px 8px;margin-bottom:17px!important}
+ .invitation .day-block{margin-top:38px!important}
+}
+/* Subtle North Indian shaadi details: mango-leaf toran and auspicious kalash-style divider */
+.invitation .intro .ornament{position:relative}
+.invitation .intro .ornament:after{content:"";display:block;width:150px;height:18px;margin:8px auto 0;background-repeat:no-repeat;background-position:center;background-size:contain;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 22' fill='none'%3E%3Cpath d='M4 11h48m76 0h48M90 2v18M82 11c-12-12-20-7-17 0 4 7 10 7 17 0Zm16 0c12-12 20-7 17 0-4 7-10 7-17 0Z' stroke='%23a77d39' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M90 2c-8 4-8 13 0 18 8-5 8-14 0-18Z' stroke='%23a77d39' stroke-width='1.3'/%3E%3Ccircle cx='90' cy='11' r='2' fill='%23b58d4b'/%3E%3C/svg%3E")}
+.invitation .day-heading span:before{content:"✦";color:#a77d39;margin-right:9px;font-size:.8em}
+.invitation .day-heading span:after{content:"✦";color:#a77d39;margin-left:9px;font-size:.8em}
+@media(max-width:640px){
+ .invitation .intro .ornament:after{width:124px}
+ .invitation .day-heading span:before{margin-right:5px}
+ .invitation .day-heading span:after{margin-left:5px}
+}
+
 </style>
 </head>
 <body>
