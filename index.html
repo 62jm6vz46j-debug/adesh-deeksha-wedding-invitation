@@ -37,7 +37,7 @@ footer{text-align:center;padding:60px 20px 78px;background:#e8eee3}footer p{font
     <h1 id="cover-title">Deeksha<span>&amp;</span>Adesh</h1>
     <div class="cover-date">20 &amp; 21 February 2027</div>
     <div class="cover-hashtag">#DEEKSHAkaADESH</div>
-    <button class="enter-button" id="enter-invitation" type="button">Open Invitation&nbsp; ✦</button>
+    <button class="enter-button" id="enter-invitation" type="button">Skip Intro&nbsp; ✦</button>
   </div>
 </div>
 <main class="invitation" id="invitation">
@@ -73,12 +73,18 @@ footer{text-align:center;padding:60px 20px 78px;background:#e8eee3}footer p{font
 (function(){
   var cover=document.getElementById('cover');
   var enter=document.getElementById('enter-invitation');
-  enter.addEventListener('click',function(){
+  var coverDismissed=false;
+  function dismissCover(){
+    if(coverDismissed)return;
+    coverDismissed=true;
     cover.classList.add('is-hidden');
     document.body.style.overflow='';
-    window.setTimeout(function(){cover.setAttribute('aria-hidden','true');document.getElementById('invitation').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});},120);
-  });
+    window.setTimeout(function(){cover.setAttribute('aria-hidden','true');},900);
+  }
+  enter.addEventListener('click',dismissCover);
   document.body.style.overflow='hidden';
+  // Let the opening cover introduce the invitation, then reveal it automatically.
+  window.setTimeout(dismissCover,4500);
   var items=document.querySelectorAll('.reveal');
   if('IntersectionObserver' in window){
     var observer=new IntersectionObserver(function(entries){
