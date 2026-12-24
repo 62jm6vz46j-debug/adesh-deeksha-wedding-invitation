@@ -26,6 +26,21 @@ footer{text-align:center;padding:60px 20px 78px;background:rgba(73,91,54,.32)}fo
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.reveal.is-visible{opacity:1;transform:translateY(0)}.event.reveal:nth-child(2){transition-delay:.08s}.event.reveal:nth-child(3){transition-delay:.16s}.event.reveal:nth-child(4){transition-delay:.24s}
 @media(max-width:620px){.invitation{width:calc(100% - 14px);margin:7px auto 22px}.intro{padding:72px 24px 54px}section{padding:58px 18px}.day-block{margin-top:38px}.events,.families{grid-template-columns:1fr}.event{padding:24px 16px}.cover-frame{min-height:calc(100dvh - 32px);padding:50px 22px}.day-heading span{font-size:.62rem;letter-spacing:.1em}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cover,.reveal,.event,.enter-button{transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Accessibility contrast pass: keep the sage palette, strengthen text contrast. */
+.invitation{color:#263523;background:#edf0e3}
+.invitation .intro{color:#263523}
+.invitation .intro h2,.invitation .section-title,.invitation h3,.invitation .day-heading{color:#2d4028}
+.invitation .date,.invitation .ganesha,.invitation .event-name,.invitation .dresscode,.invitation .venue a,.invitation footer strong{color:#354b2d!important}
+.invitation .intro-copy,.invitation .event p,.invitation .venue p,.invitation .family p,.invitation footer p{color:#344332}
+.invitation .event{background:linear-gradient(145deg,#e7ecd9,#d7e0c8)}
+.invitation .family,.invitation .venue{background:rgba(230,236,216,.92)}
+.invitation section:nth-of-type(even){background:#e5eadb}
+.invitation footer{background:#dce4d0}
+.cover .cover-hashtag{color:#f4e6c4}
+.cover .cover-kicker,.intro-screen .cover-kicker{color:#f1dfb5}
+.cover .cover-frame h1,.intro-screen .cover-frame h1,.cover .cover-date,.intro-screen .cover-date,.cover .cover-hashtag,.intro-screen .cover-hashtag{color:#fff1d1}
+
 </style>
 </head>
 <body>
