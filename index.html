@@ -842,6 +842,20 @@ body{background:linear-gradient(135deg,#9cab8e 0%,#829474 52%,#b7c1a7 100%)!impo
 @keyframes petal-fall{0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}12%{opacity:.95}100%{transform:translate3d(var(--drift),112vh,0) rotate(540deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.garland-drop,.shower-petal{animation-duration:1ms!important;animation-delay:0ms!important}}
 
+
+/* Refined floral toran shower: layered flower strings, gentle swing and drifting petals */
+.garland-shower{position:fixed;inset:0;z-index:99999;overflow:hidden;pointer-events:none;contain:layout paint}
+.garland-drop{position:absolute;top:-2px;left:var(--gx);width:clamp(28px,5vw,54px);height:0;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0;transform-origin:top center;animation:toran-drop var(--gd) cubic-bezier(.2,.65,.3,1) var(--delay) forwards;filter:drop-shadow(0 3px 3px rgba(54,49,30,.16))}
+.garland-drop:before{content:"";position:absolute;top:-5px;left:50%;height:100%;border-left:1.5px solid #a77d39;opacity:.85}
+.garland-bloom{position:relative;z-index:1;display:block;font-family:Georgia,serif;font-size:clamp(21px,3.4vw,34px);line-height:.86;color:var(--bloom);text-shadow:0 1px 0 #fff0c9}
+.garland-bloom:nth-child(odd){transform:rotate(-12deg)}
+.garland-bloom:nth-child(even){transform:rotate(13deg)}
+.garland-leaf{position:relative;z-index:1;font-size:clamp(12px,2vw,18px);line-height:.72;color:#617c50}
+@keyframes toran-drop{0%{height:0;opacity:0;transform:translateY(-5vh) rotate(-9deg)}12%{opacity:1}38%{height:48vh;transform:translateY(0) rotate(7deg)}65%{height:72vh;transform:translateY(0) rotate(-5deg)}100%{height:112vh;opacity:0;transform:translateY(0) rotate(4deg)}}
+.shower-petal{position:absolute;top:-8vh;left:var(--x);font-family:Georgia,serif;font-size:var(--size);color:var(--petal);opacity:0;animation:petal-fall var(--duration) cubic-bezier(.25,.55,.4,1) var(--delay) forwards;text-shadow:0 1px 1px rgba(255,255,255,.5)}
+@keyframes petal-fall{0%{transform:translate3d(0,-5vh,0) rotate(0) scale(.7);opacity:0}12%{opacity:.95}55%{transform:translate3d(var(--drift),55vh,0) rotate(300deg) scale(1);opacity:.95}100%{transform:translate3d(calc(var(--drift) * -.55),112vh,0) rotate(680deg) scale(.8);opacity:0}}
+@media(prefers-reduced-motion:reduce){.garland-drop,.shower-petal{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -897,37 +911,46 @@ body{background:linear-gradient(135deg,#9cab8e 0%,#829474 52%,#b7c1a7 100%)!impo
   var enter=document.getElementById('enter-invitation');
   document.body.style.overflow='hidden';
   enter.addEventListener('click',function(){
-    var shower=document.createElement('div');
-    shower.className='garland-shower';
-    shower.setAttribute('aria-hidden','true');
-    document.body.appendChild(shower);
     var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var garlands=['🌼\n🌿\n🌼\n🌿\n🌼','🌸\n🌿\n🌼\n🌿\n🌸','🪷\n🌿\n🌼\n🌿\n🪷','🌼\n🌿\n🌸\n🌿\n🌼','🌸\n🌿\n🌼\n🌿\n🌸'];
-    for(var i=0;i<garlands.length;i++){
-      var strand=document.createElement('span');
-      strand.className='garland-drop';
-      strand.textContent=garlands[i];
-      strand.style.setProperty('--gx',(8+i*21)+'%');
-      strand.style.setProperty('--gd',(reduced?1:5.4+Math.random()*1.8)+'s');
-      strand.style.setProperty('--delay',(i*.18)+'s');
-      strand.style.setProperty('--sway',(Math.random()*100-50)+'px');
-      shower.appendChild(strand);
+    if(!reduced){
+      var shower=document.createElement('div');
+      shower.className='garland-shower';
+      shower.setAttribute('aria-hidden','true');
+      document.body.appendChild(shower);
+      var colors=['#d99a24','#f0c45d','#fff0c8','#c87958','#e6b84e','#f4dfaa'];
+      for(var i=0;i<7;i++){
+        var strand=document.createElement('div');
+        strand.className='garland-drop';
+        strand.style.setProperty('--gx',(7+i*14.3)+'%');
+        strand.style.setProperty('--gd',(6.2+Math.random()*1.8)+'s');
+        strand.style.setProperty('--delay',(i*.16)+'s');
+        strand.style.setProperty('--bloom',colors[i%colors.length]);
+        for(var k=0;k<10;k++){
+          var flower=document.createElement('span');
+          flower.className='garland-bloom';
+          flower.textContent=k%3===0?'✿':'❀';
+          flower.style.setProperty('--bloom',colors[(i+k)%colors.length]);
+          strand.appendChild(flower);
+          if(k<9){var leaf=document.createElement('span');leaf.className='garland-leaf';leaf.textContent=k%2?'❧':'✦';strand.appendChild(leaf);}
+        }
+        shower.appendChild(strand);
+      }
+      var blooms=['✿','❀','✽','❁','✾'];
+      var tones=['#d99a24','#f0c45d','#c87958','#fff0c8','#e6b84e'];
+      for(var j=0;j<54;j++){
+        var petal=document.createElement('span');
+        petal.className='shower-petal';
+        petal.textContent=blooms[j%blooms.length];
+        petal.style.setProperty('--x',(Math.random()*98+1)+'%');
+        petal.style.setProperty('--size',(13+Math.random()*17)+'px');
+        petal.style.setProperty('--duration',(5+Math.random()*3.2)+'s');
+        petal.style.setProperty('--delay',(Math.random()*1.8)+'s');
+        petal.style.setProperty('--drift',(Math.random()*170-85)+'px');
+        petal.style.setProperty('--petal',tones[j%tones.length]);
+        shower.appendChild(petal);
+      }
+      window.setTimeout(function(){shower.remove();},10500);
     }
-    var blooms=['✿','❀','✽','❁','✾'];
-    var tones=['#b98532','#e8ca83','#c77b69','#f6e8c5','#d9b56d'];
-    for(var j=0;j<(reduced?8:42);j++){
-      var petal=document.createElement('span');
-      petal.className='shower-petal';
-      petal.textContent=blooms[j%blooms.length];
-      petal.style.setProperty('--x',(Math.random()*96+2)+'%');
-      petal.style.setProperty('--size',(14+Math.random()*16)+'px');
-      petal.style.setProperty('--duration',(reduced?1:4.2+Math.random()*2.8)+'s');
-      petal.style.setProperty('--delay',(Math.random()*(reduced?.1:1.4))+'s');
-      petal.style.setProperty('--drift',(Math.random()*150-75)+'px');
-      petal.style.setProperty('--petal',tones[j%tones.length]);
-      shower.appendChild(petal);
-    }
-    window.setTimeout(function(){shower.remove();},reduced?1300:9000);
     cover.classList.add('is-hidden');
     document.body.style.overflow='';
     window.setTimeout(function(){cover.setAttribute('aria-hidden','true');window.scrollTo({top:0,behavior:'instant'});},1150);
