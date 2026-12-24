@@ -261,10 +261,22 @@ body{color:#263629}
  box-shadow:0 5px 14px rgba(48,64,40,.16);
  transition:transform .25s ease,box-shadow .25s ease,background .25s ease
 }
-.invitation .venue a.directions-button:after{content:"↗";font-size:1rem;color:#f1d18e}
+.invitation .venue a.directions-button:after{content:none;display:none}
 .invitation .venue a.directions-button:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(48,64,40,.22);background:linear-gradient(135deg,#60794e,#435f3b)}
 .invitation .venue a.directions-button:focus-visible{outline:3px solid #bd9145;outline-offset:3px}
 @media(max-width:420px){.invitation .venue a.directions-button{width:min(100%,280px)}}
+
+
+.invitation .venue a.directions-button{
+ min-width:210px;min-height:50px;padding:14px 30px;
+ border:1.5px solid #d0ad6b;border-radius:3px;
+ background:linear-gradient(135deg,#526b43,#3d5637);
+ color:#fff9e9!important;text-decoration:none!important;
+ font-family:Inter,Arial,sans-serif;font-size:.8rem;font-weight:700;
+ letter-spacing:.15em;text-transform:uppercase;
+ box-shadow:0 5px 16px rgba(48,64,40,.18),inset 0 1px 0 rgba(255,255,255,.12);
+}
+.invitation .venue a.directions-button:hover{background:linear-gradient(135deg,#60794e,#435f3b);transform:translateY(-2px);box-shadow:0 9px 22px rgba(48,64,40,.22)}
 
 </style>
 </head>
