@@ -371,6 +371,57 @@ body{color:#263629}
  .invitation,.invitation section,.invitation .day-block,.invitation .event{scroll-behavior:auto}
 }
 
+
+/* Replace box-like frames with flowing botanical corner flourishes */
+.invitation{
+ border:0!important;border-radius:0!important;padding:0!important;
+ box-shadow:none!important;background:#f2f1e6!important;
+}
+.invitation:before{display:none!important}
+.invitation .intro,.invitation section,.invitation footer{
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ margin:0!important;overflow:visible!important;
+}
+.invitation .intro,.invitation section,.invitation footer{position:relative}
+.invitation .intro:before,.invitation .intro:after,
+.invitation section:before,.invitation section:after,
+.invitation footer:before,.invitation footer:after{
+ content:""!important;position:absolute;z-index:2;display:block;
+ width:clamp(82px,17vw,145px);height:clamp(82px,17vw,145px);
+ background-repeat:no-repeat;background-size:contain;
+ opacity:.9;pointer-events:none;
+}
+.invitation .intro:before,.invitation section:before,.invitation footer:before{
+ top:7px;left:7px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150' fill='none'%3E%3Cpath d='M8 135C17 91 43 43 135 8M17 111C40 106 48 82 42 64M42 64C20 61 18 43 33 34C50 39 55 52 42 64ZM54 77C78 75 85 53 77 37C59 38 48 54 54 77ZM82 43C89 23 108 20 119 31C114 48 98 54 82 43ZM28 103C11 91 11 76 23 68C39 76 40 92 28 103Z' stroke='%23a77d39' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M33 34C37 44 40 54 42 64M77 37C77 51 69 66 54 77M119 31C109 35 96 39 82 43' stroke='%23c6a15b' stroke-width='1.4'/%3E%3Ccircle cx='33' cy='34' r='4' fill='%23c6a15b'/%3E%3Ccircle cx='77' cy='37' r='4' fill='%23c6a15b'/%3E%3Ccircle cx='119' cy='31' r='4' fill='%23c6a15b'/%3E%3C/svg%3E");
+}
+.invitation .intro:after,.invitation section:after,.invitation footer:after{
+ right:7px;bottom:7px;transform:rotate(180deg);
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150' fill='none'%3E%3Cpath d='M8 135C17 91 43 43 135 8M17 111C40 106 48 82 42 64M42 64C20 61 18 43 33 34C50 39 55 52 42 64ZM54 77C78 75 85 53 77 37C59 38 48 54 54 77ZM82 43C89 23 108 20 119 31C114 48 98 54 82 43ZM28 103C11 91 11 76 23 68C39 76 40 92 28 103Z' stroke='%23a77d39' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M33 34C37 44 40 54 42 64M77 37C77 51 69 66 54 77M119 31C109 35 96 39 82 43' stroke='%23c6a15b' stroke-width='1.4'/%3E%3Ccircle cx='33' cy='34' r='4' fill='%23c6a15b'/%3E%3Ccircle cx='77' cy='37' r='4' fill='%23c6a15b'/%3E%3Ccircle cx='119' cy='31' r='4' fill='%23c6a15b'/%3E%3C/svg%3E");
+}
+.invitation .intro{padding-left:clamp(30px,7vw,75px)!important;padding-right:clamp(30px,7vw,75px)!important}
+.invitation section{padding-left:clamp(24px,6vw,65px)!important;padding-right:clamp(24px,6vw,65px)!important}
+.invitation .day-block{
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ background:transparent!important;padding:clamp(24px,4vw,38px) 0!important;
+ position:relative;
+}
+.invitation .day-block:before,.invitation .day-block:after{content:none!important;display:none!important}
+.invitation .day-block+.day-block{border-top:1px solid rgba(173,132,54,.34)!important}
+.invitation .event,.invitation .family,.invitation .venue{
+ border:1px solid rgba(173,132,54,.5)!important;border-radius:12px!important;
+ box-shadow:0 5px 16px rgba(48,64,40,.045)!important;
+}
+.invitation footer{padding:45px 28px 58px!important}
+@media(max-width:620px){
+ .invitation .intro:before,.invitation section:before,.invitation footer:before,
+ .invitation .intro:after,.invitation section:after,.invitation footer:after{
+  width:76px;height:76px
+ }
+ .invitation .intro{padding-left:25px!important;padding-right:25px!important}
+ .invitation section{padding-left:18px!important;padding-right:18px!important}
+}
+
 </style>
 </head>
 <body>
