@@ -218,6 +218,35 @@ body{color:#263629}
 .cover .enter-button{background:#354b32!important;color:#fff!important;border:2px solid #e8c77f!important;box-shadow:0 5px 18px rgba(34,48,29,.28)!important}
 @media(max-width:640px){.cover{background:radial-gradient(ellipse at 50% 32%,#91a77a 0%,#718b5e 52%,#536d45 100%)!important}.cover-frame{background:linear-gradient(145deg,rgba(129,150,101,.98),rgba(86,111,70,.99))!important}}
 
+
+/* Clear visual separation between the two wedding days */
+.invitation .day-block{
+  position:relative;
+  max-width:900px;
+  margin:clamp(42px,6vw,66px) auto 0;
+  padding:clamp(24px,4vw,38px);
+  border:1.5px solid rgba(173,132,54,.72);
+  border-radius:8px;
+  box-shadow:0 12px 30px rgba(48,64,40,.08),inset 0 0 0 4px rgba(255,255,255,.22);
+}
+.invitation .day-block:nth-of-type(odd){
+  background:linear-gradient(145deg,#f6f6ec 0%,#e7eddd 100%);
+}
+.invitation .day-block:nth-of-type(even){
+  background:linear-gradient(145deg,#e3ead9 0%,#d3dfc9 100%);
+}
+.invitation .day-block .day-heading{
+  margin:0 auto 24px;
+  padding:0 0 15px;
+  border-bottom:1px solid rgba(173,132,54,.55);
+}
+.invitation .day-block .events{margin-top:0}
+.invitation .day-block .event{background:rgba(255,255,249,.78)!important}
+@media(max-width:640px){
+  .invitation .day-block{margin:34px 0 0;padding:21px 13px;border-radius:7px}
+  .invitation .day-block .day-heading{margin-bottom:18px;padding-bottom:12px}
+}
+
 </style>
 </head>
 <body>
