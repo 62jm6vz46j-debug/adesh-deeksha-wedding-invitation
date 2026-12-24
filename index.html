@@ -41,6 +41,77 @@ footer{text-align:center;padding:60px 20px 78px;background:rgba(73,91,54,.32)}fo
 .cover .cover-kicker,.intro-screen .cover-kicker{color:#f1dfb5}
 .cover .cover-frame h1,.intro-screen .cover-frame h1,.cover .cover-date,.intro-screen .cover-date,.cover .cover-hashtag,.intro-screen .cover-hashtag{color:#fff1d1}
 
+
+/* Royal editorial treatment and responsive layout refinement */
+:root{--ink:#293b2c;--sage-deep:#40583c;--gold:#b69a61;--line:rgba(182,154,97,.48)}
+html{scroll-padding-top:18px}
+body{background:linear-gradient(135deg,#aab697 0%,#899b7d 48%,#d9ddc7 100%);background-attachment:fixed;color:#293b2c}
+.invitation{background:#f4f2e7;color:#293b2c;border:1px solid #c4ad79;border-radius:2px;overflow:hidden}
+.invitation:before{inset:10px;border-color:rgba(182,154,97,.42)}
+.invitation .intro{background:linear-gradient(145deg,#b7c2a5 0%,#9eae91 55%,#d9ddc7 100%);padding:clamp(58px,9vw,100px) clamp(20px,7vw,70px) clamp(52px,7vw,76px);color:#293b2c}
+.invitation .intro h2{color:#263b2a;font-size:clamp(2.6rem,7.8vw,5rem);line-height:1.05}
+.invitation .intro h2 span{color:#a8894e}
+.invitation .date,.invitation .eyebrow,.invitation .kicker{color:#40583c}
+.invitation .ganesha{color:#40583c}
+.invitation .intro-copy{color:#344735;font-size:clamp(1.15rem,2.2vw,1.45rem);max-width:660px}
+.invitation section{padding:clamp(48px,7vw,82px) clamp(18px,6.5vw,72px);background:#f4f2e7}
+.invitation section:nth-of-type(even){background:#e9eddf}
+.invitation .section-title{color:#293b2c;font-size:clamp(2.35rem,6vw,3.8rem)}
+.invitation .day-block{max-width:790px;margin:clamp(34px,5vw,54px) auto 0}
+.invitation .day-heading{color:#40583c;gap:clamp(8px,2vw,18px)}
+.invitation .day-heading span{font-size:clamp(.62rem,1.6vw,.75rem);letter-spacing:.13em}
+.invitation .events{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,20px)}
+.invitation .event{min-width:0;border:1px solid rgba(182,154,97,.55);border-radius:3px;background:linear-gradient(145deg,#f7f6ee,#e5eadb);padding:clamp(20px,3vw,30px) clamp(12px,2vw,20px);box-shadow:0 8px 22px rgba(55,72,49,.055)}
+.invitation .event-name{color:#40583c;font-size:clamp(2rem,4vw,2.5rem)}
+.invitation .event h3{color:#344735;font-size:clamp(1rem,2vw,1.2rem);line-height:1.35}
+.invitation .event p,.invitation .event .time{color:#354534;font-size:.78rem;line-height:1.7;overflow-wrap:anywhere}
+.invitation .event .time{font-size:.9rem;font-weight:600}
+.invitation .family{background:#f7f6ee;border:1px solid rgba(182,154,97,.5);padding:25px 18px}
+.invitation .family h3{color:#40583c}
+.invitation .family p{color:#344735}
+.invitation .venue{background:#f7f6ee;border:1px solid rgba(182,154,97,.58);box-shadow:0 8px 22px rgba(55,72,49,.05)}
+.invitation .venue h3{color:#40583c}
+.invitation .venue p{color:#344735}
+.invitation footer{background:linear-gradient(145deg,#dce3d1,#c6d1b8);border-top:1px solid rgba(182,154,97,.5)}
+.invitation footer p,.invitation footer strong{color:#344735}
+.couple-art{width:min(100%,430px);margin:36px auto 0;display:block;filter:drop-shadow(0 8px 12px rgba(56,72,48,.08))}
+.couple-art svg{display:block;width:100%;height:auto;max-height:260px}
+.cover,.intro-screen{padding:max(14px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom))}
+.cover-frame{width:min(100%,700px);min-height:min(720px,calc(100svh - 32px));padding:clamp(36px,7vh,66px) clamp(18px,5vw,40px);background:linear-gradient(145deg,rgba(181,194,162,.94),rgba(128,148,112,.96));}
+.cover h1{font-size:clamp(3.1rem,12vw,6.2rem);overflow-wrap:anywhere}
+.enter-button{background:#40583c;color:#fffdf4}
+.reveal{transform:translateY(16px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+@media(min-width:900px){.invitation{margin:34px auto 64px}.invitation .intro{padding-top:100px;padding-bottom:82px}.invitation section{padding-top:82px;padding-bottom:82px}}
+@media(max-width:640px){
+ body{background:linear-gradient(160deg,#aab697,#879a7a 58%,#dce0ce);background-attachment:scroll}
+ .invitation{width:calc(100% - 16px);margin:8px auto 24px}
+ .invitation:before{inset:6px}
+ .invitation .intro{padding:62px 22px 48px}
+ .invitation .intro h2{font-size:clamp(2.45rem,10vw,3.5rem);margin:18px 0 12px}
+ .invitation .date{font-size:.64rem;line-height:1.8;letter-spacing:.1em}
+ .invitation .intro-copy{font-size:1.12rem;line-height:1.55;margin-top:22px}
+ .invitation section{padding:48px 18px}
+ .invitation .events{grid-template-columns:minmax(0,1fr);gap:13px}
+ .invitation .event{padding:22px 16px}
+ .invitation .event-name{font-size:2.25rem}
+ .invitation .families{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:28px}
+ .invitation .venue{margin:28px auto 0;padding:25px 15px}
+ .invitation .day-block{margin-top:34px}
+ .invitation .day-heading{margin-bottom:16px}
+ .invitation .day-heading:before,.invitation .day-heading:after{max-width:32px}
+ .couple-art{width:min(94%,360px);margin:28px auto 0}
+ .cover-frame{min-height:calc(100svh - 28px);padding:42px 18px}
+}
+@media(max-width:360px){
+ .invitation{width:calc(100% - 10px)}
+ .invitation .intro{padding-left:16px;padding-right:16px}
+ .invitation .date{font-size:.59rem;letter-spacing:.07em}
+ .invitation .day-heading span{font-size:.58rem;letter-spacing:.07em}
+ .cover-kicker{letter-spacing:.16em;font-size:.59rem}
+ .cover h1{font-size:clamp(2.8rem,12vw,3.2rem)}
+}
+@media(prefers-reduced-motion:reduce){.reveal{transform:none;transition:none!important}.event{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -58,6 +129,7 @@ footer{text-align:center;padding:60px 20px 78px;background:rgba(73,91,54,.32)}fo
 <div class="intro-screen" id="intro-screen" aria-hidden="true"><div class="cover-frame"><div class="cover-kicker">The celebration of a lifetime</div><div class="cover-ornament" aria-hidden="true">❧ ॐ ❧</div><div class="cover-kicker">Together with our families</div><h1>Deeksha<span>&amp;</span>Adesh</h1><div class="cover-date">20 &amp; 21 February 2027</div><div class="cover-hashtag">With love, joy &amp; blessings</div></div></div>
 <main class="invitation" id="invitation">
 <header class="intro reveal"><div class="eyebrow">॥ श्री गणेशाय नमः ॥</div><div class="ganesha" aria-hidden="true">ॐ</div><div class="eyebrow">Wedding invitation</div><h2>Deeksha <span>&amp;</span> Adesh</h2><div class="date">Saturday &amp; Sunday · 20–21 February 2027</div><div class="ornament">✦</div><p class="intro-copy">Together with our families, we request the pleasure of your presence and blessings as we begin our new journey together.</p></header>
+<div class="couple-art reveal" role="img" aria-label="Decorative line illustration of an Indian bride and groom"><svg viewBox="0 0 440 250" xmlns="http://www.w3.org/2000/svg" fill="none"><path d="M28 218H412M62 205c30-22 57-22 83 0m150 0c26-22 53-22 83 0" stroke="#b69a61" stroke-width="1.4"/><circle cx="220" cy="34" r="22" stroke="#b69a61" stroke-width="1.3"/><path d="M211 34h18m-9-9v18" stroke="#b69a61" stroke-width="1.2"/><path d="M130 203c3-45 12-78 42-96 17-10 42-8 56 7 17 18 17 53 16 89" stroke="#40583c" stroke-width="2.1"/><path d="M151 108c-8-28 4-52 27-57 26-6 49 15 45 44-4 25-21 40-38 39-15-1-28-11-34-26Z" fill="#e8ddc5" stroke="#b69a61" stroke-width="1.7"/><path d="M147 108c-10-32 3-66 34-73 31-7 55 17 48 50-12-17-29-23-48-20-10 20-19 32-34 43Z" fill="#526342" stroke="#b69a61" stroke-width="1.5"/><path d="M157 129c18 12 39 14 58 0m-48 12-12 62m55-62 12 62" stroke="#b69a61" stroke-width="1.5"/><path d="M236 202c0-43 7-75 29-92 20-16 48-13 63 5 14 17 14 54 12 87" stroke="#40583c" stroke-width="2.1"/><path d="M259 104c-7-25 5-48 27-53 26-6 47 13 44 39-3 25-18 39-35 39-17 0-31-10-36-25Z" fill="#e8ddc5" stroke="#b69a61" stroke-width="1.7"/><path d="M254 103c-9-31 7-61 35-67 27-5 48 16 43 45-13-14-27-20-46-17-9 17-18 29-32 39Z" fill="#40583c" stroke="#b69a61" stroke-width="1.5"/><path d="M264 127c17 12 39 13 56-1m-46 14-12 62m55-62 12 62" stroke="#b69a61" stroke-width="1.5"/><path d="M185 147c10 13 21 20 35 24m45-25c-10 13-21 20-35 25" stroke="#b69a61" stroke-width="2"/><path d="M216 177c-12-12-25 4-8 15l12 8 12-8c17-11 4-27-8-15l-4 4Z" stroke="#b69a61" stroke-width="2"/></svg></div>
 <section>
 <div class="kicker reveal">The celebrations</div><h2 class="section-title reveal">Wedding festivities</h2><div class="ornament reveal">✦</div>
 <div class="day-block">
