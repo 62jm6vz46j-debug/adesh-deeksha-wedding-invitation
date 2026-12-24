@@ -760,6 +760,52 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
  .invitation>section{padding-left:26px!important;padding-right:26px!important}
 }
 
+
+/* Final cohesive sage-and-golden-ivory palette + visible botanical frame */
+:root{
+ --sage:#879875;--sage-deep:#40563b;--sage-mid:#9cac8d;--sage-pale:#d9dfce;
+ --paper:#f5f1e4;--ink:#293b2d;--gold:#b88d43;--line:rgba(184,141,67,.72);
+}
+body{background:linear-gradient(135deg,#9cab8e 0%,#829474 52%,#b7c1a7 100%)!important;background-attachment:fixed;color:#293b2d}
+.invitation{background:#f5f1e4!important;border:2px solid #b88d43!important;box-shadow:0 22px 65px rgba(37,53,34,.18)!important;overflow:hidden!important}
+.invitation:before{display:block!important;content:""!important;position:absolute!important;inset:10px!important;z-index:6!important;border:1.5px solid rgba(184,141,67,.72)!important;border-radius:3px!important;pointer-events:none!important;background:none!important}
+.invitation:after{content:""!important;display:block!important;position:absolute!important;z-index:5!important;left:24px!important;right:24px!important;top:8px!important;bottom:auto!important;height:52px!important;transform:none!important;pointer-events:none!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 52' fill='none'%3E%3Cpath d='M4 38C48 38 52 10 94 19s46 31 88 19 47-29 88-21 48 30 90 20 48-30 88-21 49 30 90 20 48-27 90-20 43 23 68 15' stroke='%23a77d39' stroke-width='2' stroke-linecap='round'/%3E%3Cg stroke='%23a77d39' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='M48 27c-14-18-29-8-22 7 10 6 18 3 22-7Zm83 8c-3-20 14-25 23-10-4 12-13 16-23 10Zm88-15c-12-17-27-9-21 7 9 7 17 4 21-7Zm88 28c0-20 16-25 24-8-5 12-14 15-24 8Zm88-29c-11-17-26-9-20 7 9 7 17 4 20-7Zm88 28c1-20 17-24 24-7-6 11-15 14-24 7Zm88-25c-10-16-25-10-20 6 9 7 16 4 20-6Z'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat!important;opacity:.9!important}
+.invitation>.side-vine{display:block!important;position:absolute!important;z-index:5!important;top:58px!important;bottom:58px!important;width:38px!important;pointer-events:none!important;opacity:.9!important;background-repeat:repeat-y!important;background-size:100% 205px!important}
+.invitation>.side-vine.left{left:0!important;right:auto!important;transform:none!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 205' fill='none'%3E%3Cpath d='M33-8C4 25 42 48 17 82S9 140 32 166 25 193 10 214' stroke='%23a77d39' stroke-width='2' stroke-linecap='round'/%3E%3Cg stroke='%23a77d39' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='M22 23C7 5 0 18 8 32c8 3 12-1 14-9Zm10 43C16 46 9 60 19 74c8 1 12-4 13-10ZM17 108C1 91-5 105 5 117c8 2 12-3 12-9Zm5 44C6 134 1 148 11 160c7 0 11-4 11-9Z'/%3E%3C/g%3E%3Cg fill='%23bd9145'%3E%3Ccircle cx='22' cy='23' r='3'/%3E%3Ccircle cx='32' cy='66' r='3'/%3E%3Ccircle cx='17' cy='108' r='3'/%3E%3Ccircle cx='22' cy='152' r='3'/%3E%3C/g%3E%3C/svg%3E")!important}
+.invitation>.side-vine.right{right:0!important;left:auto!important;transform:scaleX(-1)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 205' fill='none'%3E%3Cpath d='M33-8C4 25 42 48 17 82S9 140 32 166 25 193 10 214' stroke='%23a77d39' stroke-width='2' stroke-linecap='round'/%3E%3Cg stroke='%23a77d39' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='M22 23C7 5 0 18 8 32c8 3 12-1 14-9Zm10 43C16 46 9 60 19 74c8 1 12-4 13-10ZM17 108C1 91-5 105 5 117c8 2 12-3 12-9Zm5 44C6 134 1 148 11 160c7 0 11-4 11-9Z'/%3E%3C/g%3E%3Cg fill='%23bd9145'%3E%3Ccircle cx='22' cy='23' r='3'/%3E%3Ccircle cx='32' cy='66' r='3'/%3E%3Ccircle cx='17' cy='108' r='3'/%3E%3Ccircle cx='22' cy='152' r='3'/%3E%3C/g%3E%3C/svg%3E")!important}
+.invitation>.intro,.invitation>section,.invitation>footer{position:relative!important;z-index:2!important}
+.invitation .intro{background:linear-gradient(145deg,#a8b697 0%,#91a282 56%,#b8c3a8 100%)!important;color:#26392a!important}
+.invitation section{background:#f5f1e4!important}
+.invitation section:nth-of-type(even){background:#e9eddf!important}
+.invitation .event,.invitation .family,.invitation .venue{background:linear-gradient(145deg,#fffdf5,#eeeedd)!important;border:1.5px solid rgba(184,141,67,.78)!important;box-shadow:0 7px 18px rgba(49,65,42,.07)!important}
+.invitation .day-block:nth-of-type(odd){background:linear-gradient(145deg,#f0f1e5,#e3e9d9)!important}
+.invitation .day-block:nth-of-type(even){background:linear-gradient(145deg,#e1e8d7,#d4dfca)!important}
+.invitation .day-block{border:1.5px solid rgba(184,141,67,.72)!important;border-radius:12px!important;padding:clamp(24px,4vw,36px)!important}
+.invitation .intro h2,.invitation .section-title,.invitation h3,.invitation .day-heading,.invitation .event-name{color:#304832!important}
+.invitation .intro-copy,.invitation p,.invitation .date,.invitation .kicker,.invitation .eyebrow{color:#344633!important}
+.invitation .intro .ornament:before,.invitation .intro .ornament:after{background:#bd9145!important;height:2px!important}
+.invitation .intro .ornament{color:#a77c36!important}
+.invitation .event .time,.invitation .dresscode,.invitation .venue a{color:#354d34!important}
+.invitation footer{background:linear-gradient(145deg,#dce4d2,#cbd7bf)!important}
+.invitation .intro:before,.invitation .intro:after,.invitation section:before,.invitation section:after,.invitation footer:before,.invitation footer:after{z-index:3!important}
+.flower-shower{position:fixed!important;inset:0!important;z-index:99999!important;overflow:hidden!important;pointer-events:none!important}
+.shower-petal{position:absolute!important;top:-60px!important;left:var(--x)!important;display:block!important;opacity:0!important;animation:petal-fall var(--duration) linear var(--delay) forwards!important;will-change:transform,opacity}
+@keyframes petal-fall{0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}12%{opacity:.96}100%{transform:translate3d(var(--drift),112vh,0) rotate(620deg);opacity:0}}
+@media(max-width:640px){
+ .invitation{width:100%!important;margin:0 auto 20px!important;border-left:0!important;border-right:0!important}
+ .invitation:before{inset:6px!important}
+ .invitation:after{left:18px!important;right:18px!important;height:40px!important}
+ .invitation>.side-vine{width:25px!important;top:48px!important;bottom:48px!important}
+ .invitation .intro{padding-left:32px!important;padding-right:32px!important}
+ .invitation section{padding-left:30px!important;padding-right:30px!important}
+ .invitation .day-block{padding:22px 12px!important}
+}
+@media(max-width:360px){
+ .invitation>.side-vine{width:20px!important}
+ .invitation .intro{padding-left:26px!important;padding-right:26px!important}
+ .invitation section{padding-left:25px!important;padding-right:25px!important}
+}
+
 </style>
 </head>
 <body>
@@ -810,28 +856,27 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
   var enter=document.getElementById('enter-invitation');
   document.body.style.overflow='hidden';
   enter.addEventListener('click',function(){
-    // A brief, gentle shower of rose and marigold petals welcomes guests.
-    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-      var shower=document.createElement('div');
-      shower.className='flower-shower';
-      shower.setAttribute('aria-hidden','true');
-      document.body.appendChild(shower);
-      var blooms=['✿','❀','✽','❁'];
-      var tones=['#c58b32','#e8c77f','#c77b69','#f2dfb0'];
-      for(var i=0;i<38;i++){
-        var petal=document.createElement('span');
-        petal.className='shower-petal';
-        petal.textContent=blooms[i%blooms.length];
-        petal.style.setProperty('--x',(Math.random()*100)+'%');
-        petal.style.setProperty('--size',(15+Math.random()*13)+'px');
-        petal.style.setProperty('--duration',(4.2+Math.random()*2.2)+'s');
-        petal.style.setProperty('--delay',(Math.random()*.9)+'s');
-        petal.style.setProperty('--drift',(Math.random()*100-50)+'px');
-        petal.style.setProperty('--petal',tones[i%tones.length]);
-        shower.appendChild(petal);
-      }
-      window.setTimeout(function(){shower.remove();},7600);
+    var shower=document.createElement('div');
+    shower.className='flower-shower';
+    shower.setAttribute('aria-hidden','true');
+    document.body.appendChild(shower);
+    var blooms=['✿','❀','✽','❁','✾'];
+    var tones=['#b98532','#e8ca83','#c77b69','#f6e8c5','#d9b56d'];
+    var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var count=reduced?14:46;
+    for(var i=0;i<count;i++){
+      var petal=document.createElement('span');
+      petal.className='shower-petal';
+      petal.textContent=blooms[i%blooms.length];
+      petal.style.setProperty('--x',(Math.random()*96+2)+'%');
+      petal.style.setProperty('--size',(reduced?12:17+Math.random()*12)+'px');
+      petal.style.setProperty('--duration',(reduced?2.8:4.5+Math.random()*2.4)+'s');
+      petal.style.setProperty('--delay',(Math.random()*(reduced?.25:1.1))+'s');
+      petal.style.setProperty('--drift',(Math.random()*130-65)+'px');
+      petal.style.setProperty('--petal',tones[i%tones.length]);
+      shower.appendChild(petal);
     }
+    window.setTimeout(function(){shower.remove();},reduced?3600:8200);
     cover.classList.add('is-hidden');
     document.body.style.overflow='';
     window.setTimeout(function(){
