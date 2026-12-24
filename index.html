@@ -278,6 +278,99 @@ body{color:#263629}
 }
 .invitation .venue a.directions-button:hover{background:linear-gradient(135deg,#60794e,#435f3b);transform:translateY(-2px);box-shadow:0 9px 22px rgba(48,64,40,.22)}
 
+
+/* Continuous curved floral frame across the full invitation */
+.invitation{
+  border:1.5px solid #bd9145!important;
+  border-radius:34px 34px 22px 22px!important;
+  padding:12px!important;
+  background:#f2f1e6!important;
+  box-shadow:0 22px 65px rgba(48,67,48,.16),inset 0 0 0 3px rgba(189,145,69,.16)!important;
+}
+.invitation:before{
+  inset:9px!important;
+  border:1px solid rgba(173,132,54,.62)!important;
+  border-radius:27px 27px 16px 16px!important;
+  background:
+    radial-gradient(circle at 0 0,transparent 0 18px,#bd9145 18.5px 19.5px,transparent 20px) top left/38px 38px no-repeat,
+    radial-gradient(circle at 100% 0,transparent 0 18px,#bd9145 18.5px 19.5px,transparent 20px) top right/38px 38px no-repeat,
+    radial-gradient(circle at 0 100%,transparent 0 18px,#bd9145 18.5px 19.5px,transparent 20px) bottom left/38px 38px no-repeat,
+    radial-gradient(circle at 100% 100%,transparent 0 18px,#bd9145 18.5px 19.5px,transparent 20px) bottom right/38px 38px no-repeat;
+  pointer-events:none;z-index:3
+}
+.invitation .intro,.invitation section,.invitation footer{position:relative;isolation:isolate}
+.invitation .intro{
+  border-radius:24px 24px 8px 8px;
+  border:1px solid rgba(189,145,69,.46);
+  margin:3px 3px 0;
+}
+.invitation section{
+  margin:12px 3px;
+  border:1px solid rgba(189,145,69,.42);
+  border-radius:20px;
+  overflow:hidden;
+}
+.invitation section:nth-of-type(odd){background:linear-gradient(145deg,#f4f4e9,#e9eedf)!important}
+.invitation section:nth-of-type(even){background:linear-gradient(145deg,#e7eddd,#dce5d2)!important}
+.invitation section:before,.invitation section:after,
+.invitation .intro:before,.invitation .intro:after,
+.invitation footer:before,.invitation footer:after{
+  content:"❀" !important;
+  position:absolute;z-index:1;
+  display:grid;place-items:center;
+  width:32px;height:32px;
+  color:#a77d39!important;
+  font-family:Georgia,serif;font-size:22px;line-height:1;
+  opacity:.9;pointer-events:none;
+  text-shadow:0 1px 0 #fff7df;
+}
+.invitation .intro:before,.invitation section:before,.invitation footer:before{top:10px;left:12px}
+.invitation .intro:after,.invitation section:after,.invitation footer:after{bottom:10px;right:12px}
+.invitation .day-block{
+  border:1px solid rgba(173,132,54,.68);
+  border-radius:22px;
+  padding:clamp(22px,4vw,36px);
+  box-shadow:0 10px 26px rgba(48,64,40,.07),inset 0 0 0 4px rgba(255,255,255,.34);
+  overflow:hidden;
+}
+.invitation .day-block:before,.invitation .day-block:after{
+  content:"✿  ❧";
+  position:absolute;top:8px;
+  color:#a77d39;font-size:17px;letter-spacing:3px;opacity:.82;
+}
+.invitation .day-block:before{left:13px}
+.invitation .day-block:after{right:13px;transform:scaleX(-1)}
+.invitation .day-block:nth-of-type(odd){background:linear-gradient(145deg,#f8f7ed,#e8eddf)!important}
+.invitation .day-block:nth-of-type(even){background:linear-gradient(145deg,#e8efdf,#d8e3d0)!important}
+.invitation .event{
+  border-radius:14px;
+  border:1px solid rgba(173,132,54,.62)!important;
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.36),0 5px 15px rgba(48,64,40,.05);
+}
+.invitation .family,.invitation .venue{
+  border:1px solid rgba(173,132,54,.62)!important;
+  border-radius:18px;
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.35);
+}
+.invitation footer{
+  margin:12px 3px 3px;
+  border:1px solid rgba(189,145,69,.48);
+  border-radius:8px 8px 22px 22px;
+}
+@media(max-width:620px){
+ .invitation{width:calc(100% - 12px)!important;padding:7px!important;border-radius:25px!important}
+ .invitation:before{inset:6px!important;border-radius:19px!important}
+ .invitation .intro{margin:2px 2px 0;border-radius:18px 18px 7px 7px}
+ .invitation section{margin:8px 2px;border-radius:15px;padding:54px 15px}
+ .invitation .day-block{padding:24px 12px 17px;border-radius:17px}
+ .invitation .day-block:before,.invitation .day-block:after{font-size:14px;top:7px}
+ .invitation .event{border-radius:12px}
+ .invitation footer{margin:8px 2px 2px;border-radius:7px 7px 17px 17px}
+}
+@media(prefers-reduced-motion:reduce){
+ .invitation,.invitation section,.invitation .day-block,.invitation .event{scroll-behavior:auto}
+}
+
 </style>
 </head>
 <body>
