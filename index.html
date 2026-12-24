@@ -668,6 +668,51 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 }
 @media(prefers-reduced-motion:reduce){.flower-shower{display:none!important}}
 
+
+/* Harmonised floral frame: richer botanical linework, evenly weighted on every edge */
+.invitation{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+.invitation:before,.invitation:after{
+ content:""!important;display:block!important;position:absolute!important;z-index:5!important;
+ left:22px!important;right:22px!important;height:64px!important;
+ border:0!important;outline:0!important;border-radius:0!important;
+ background-repeat:no-repeat!important;background-position:center!important;
+ background-size:100% 100%!important;pointer-events:none!important;opacity:.82!important;
+}
+.invitation:before{top:10px!important;bottom:auto!important;transform:none!important;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 64' fill='none'%3E%3Cpath d='M4 45C42 45 46 17 84 22s48 37 88 24 47-33 86-25 49 34 89 23 48-34 87-24 50 35 88 23 48-30 86-22 43 27 88 19' stroke='%23a77d39' stroke-width='2' stroke-linecap='round'/%3E%3Cg stroke='%23a77d39' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M48 31c-15-19-31-8-23 8 11 7 20 3 23-8Zm56 8c-3-22 15-27 25-10-4 13-14 17-25 10Zm83-9c-13-18-29-10-23 7 10 8 19 5 23-7Zm76 15c0-22 17-27 26-9-5 13-15 17-26 9Zm83-17c-12-18-28-10-22 7 10 8 18 5 22-7Zm82 17c1-21 18-25 26-7-6 12-16 16-26 7Zm84-18c-11-18-27-11-22 6 10 8 18 5 22-6Zm79 14c3-20 20-22 26-4-7 11-17 13-26 4Zm70-13c-10-17-25-10-20 6 9 7 16 4 20-6Z'/%3E%3C/g%3E%3Cg fill='%23b58d4b'%3E%3Ccircle cx='48' cy='31' r='2.7'/%3E%3Ccircle cx='104' cy='39' r='2.7'/%3E%3Ccircle cx='187' cy='30' r='2.7'/%3E%3Ccircle cx='263' cy='45' r='2.7'/%3E%3Ccircle cx='346' cy='28' r='2.7'/%3E%3Ccircle cx='428' cy='45' r='2.7'/%3E%3Ccircle cx='512' cy='27' r='2.7'/%3E%3Ccircle cx='591' cy='41' r='2.7'/%3E%3Ccircle cx='661' cy='28' r='2.7'/%3E%3C/g%3E%3C/svg%3E")!important;
+}
+.invitation:after{top:auto!important;bottom:10px!important;transform:scaleY(-1)!important;background-image:inherit!important}
+.invitation>.side-vine{
+ display:block!important;position:absolute!important;z-index:4!important;
+ top:82px!important;bottom:82px!important;width:48px!important;
+ opacity:.72!important;pointer-events:none!important;
+ background-repeat:repeat-y!important;background-size:100% 210px!important;
+}
+.invitation>.side-vine.left{left:0!important;right:auto!important;transform:none!important;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 210' fill='none'%3E%3Cpath d='M39-8C8 22 46 51 20 82S11 141 37 166 28 197 14 218' stroke='%23a77d39' stroke-width='1.8' stroke-linecap='round'/%3E%3Cg stroke='%23a77d39' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M28 25C9 4 0 20 10 35c9 3 16-1 18-10Zm12 43C20 48 12 64 23 78c10 1 16-5 17-10Zm-19 47C3 95-4 111 8 124c10 2 15-4 13-9Zm5 47C7 143 1 159 13 172c9 0 14-5 13-10Z'/%3E%3Cpath d='M28 25c-2-11 3-17 11-20m1 63c8-8 13-9 19-7m-38 54c-9-6-16-5-21 0m28 47c9-8 15-9 21-7'/%3E%3C/g%3E%3Cg fill='%23b58d4b'%3E%3Ccircle cx='28' cy='25' r='3'/%3E%3Ccircle cx='40' cy='68' r='3'/%3E%3Ccircle cx='21' cy='115' r='3'/%3E%3Ccircle cx='26' cy='162' r='3'/%3E%3C/g%3E%3C/svg%3E")!important}
+.invitation>.side-vine.right{right:0!important;left:auto!important;transform:scaleX(-1)!important;background-image:inherit!important}
+.invitation .intro .ornament{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ gap:18px!important;width:min(100%,390px)!important;margin:28px auto!important;
+ color:#a77d39!important;line-height:1!important;min-height:20px;
+}
+.invitation .intro .ornament:before,.invitation .intro .ornament:after{
+ content:""!important;display:block!important;position:static!important;
+ width:clamp(62px,20vw,125px)!important;height:2px!important;flex:1 1 auto!important;
+ background:linear-gradient(90deg,transparent,#b58d4b 18%,#b58d4b 82%,transparent)!important;
+ opacity:1!important;border:0!important;
+}
+.invitation .intro .ornament:after{transform:none!important}
+.invitation .intro .ornament{font-size:1.15rem!important;text-shadow:0 1px 0 #fff3d5}
+.invitation .intro,.invitation section,.invitation footer{z-index:1}
+.invitation .event,.invitation .day-block,.invitation .family,.invitation .venue{outline:0!important}
+@media(max-width:640px){
+ .invitation:before,.invitation:after{left:14px!important;right:14px!important;height:48px!important;opacity:.78!important}
+ .invitation>.side-vine{width:30px!important;top:70px!important;bottom:70px!important;opacity:.58!important}
+ .invitation .intro .ornament{gap:12px!important;margin:24px auto!important}
+ .invitation .intro .ornament:before,.invitation .intro .ornament:after{width:clamp(42px,17vw,76px)!important}
+}
+
 </style>
 </head>
 <body>
