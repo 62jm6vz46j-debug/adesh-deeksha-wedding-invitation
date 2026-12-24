@@ -806,6 +806,42 @@ body{background:linear-gradient(135deg,#9cab8e 0%,#829474 52%,#b7c1a7 100%)!impo
  .invitation section{padding-left:25px!important;padding-right:25px!important}
 }
 
+
+/* Premium four-corner botanical frame: replaces the old repeated vine strips */
+.invitation{position:relative;isolation:isolate;background:#f5f1e5!important;border:2px solid #b88d43!important;color:#293b2d}
+.invitation:before{content:""!important;position:absolute!important;inset:12px!important;border:1.5px solid rgba(184,141,67,.72)!important;z-index:1!important;pointer-events:none!important;background:none!important}
+.invitation:after,.invitation>.side-vine{display:none!important}
+.botanical-frame{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.floral-corner{position:absolute;width:clamp(88px,15vw,148px);height:auto;filter:drop-shadow(0 2px 1px rgba(73,79,49,.08))}
+.floral-corner.tl{top:8px;left:8px}
+.floral-corner.tr{top:8px;right:8px}
+.floral-corner.bl{bottom:8px;left:8px}
+.floral-corner.br{bottom:8px;right:8px}
+.invitation>.intro,.invitation>section,.invitation>footer{position:relative;z-index:2}
+.invitation .intro{background:linear-gradient(145deg,#aab99a 0%,#9baa89 55%,#c1c9ad 100%)!important;color:#293b2d}
+.invitation>section:nth-of-type(odd){background:#f5f1e5!important}
+.invitation>section:nth-of-type(even){background:#e9eddf!important}
+.invitation .event,.invitation .family,.invitation .venue{background:linear-gradient(145deg,#fffdf6,#f0eddf)!important;border:1.5px solid rgba(184,141,67,.78)!important;box-shadow:0 7px 18px rgba(49,65,42,.07)!important}
+.invitation .event-name,.invitation h2,.invitation h3,.invitation .day-heading{color:#304832!important}
+.invitation p,.invitation .date,.invitation .kicker,.invitation .eyebrow{color:#344633}
+.invitation footer{background:linear-gradient(145deg,#dce4d2,#cbd7bf)!important}
+@media(max-width:640px){
+ .floral-corner{width:clamp(72px,23vw,108px)}
+ .floral-corner.tl,.floral-corner.tr{top:5px}
+ .floral-corner.bl,.floral-corner.br{bottom:5px}
+ .floral-corner.tl,.floral-corner.bl{left:4px}
+ .floral-corner.tr,.floral-corner.br{right:4px}
+ .invitation:before{inset:7px!important}
+}
+@media(max-width:360px){.floral-corner{width:74px}}
+/* Garland shower: falling marigold-and-rose strings plus individual petals */
+.garland-shower{position:fixed;inset:0;z-index:99999;overflow:hidden;pointer-events:none}
+.garland-drop{position:absolute;top:-24vh;left:var(--gx);font-size:clamp(22px,4vw,36px);line-height:1.18;white-space:pre;opacity:0;filter:drop-shadow(0 2px 3px rgba(57,49,28,.18));animation:garland-fall var(--gd) cubic-bezier(.3,.55,.4,1) var(--delay) forwards;transform-origin:top center}
+@keyframes garland-fall{0%{transform:translate3d(0,-12vh,0) rotate(-12deg);opacity:0}12%{opacity:.98}45%{transform:translate3d(var(--sway),48vh,0) rotate(10deg);opacity:1}100%{transform:translate3d(calc(var(--sway) * -0.45),125vh,0) rotate(-8deg);opacity:0}}
+.shower-petal{position:absolute;top:-8vh;left:var(--x);font-size:var(--size);color:var(--petal);opacity:0;animation:petal-fall var(--duration) ease-in var(--delay) forwards}
+@keyframes petal-fall{0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}12%{opacity:.95}100%{transform:translate3d(var(--drift),112vh,0) rotate(540deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.garland-drop,.shower-petal{animation-duration:1ms!important;animation-delay:0ms!important}}
+
 </style>
 </head>
 <body>
@@ -820,7 +856,12 @@ body{background:linear-gradient(135deg,#9cab8e 0%,#829474 52%,#b7c1a7 100%)!impo
     <button class="enter-button" id="enter-invitation" type="button">Open Invitation&nbsp; ✦</button>
   </div>
 </div>
-<main class="invitation" id="invitation">
+<main class="invitation" id="invitation"><div class="botanical-frame" aria-hidden="true">
+<svg class="floral-corner tl" viewBox="0 0 150 150"><g fill="none" stroke="#a77d39" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 112C27 83 38 48 93 14M12 139C37 111 57 84 120 72M22 91C10 73 14 61 30 57C40 69 36 82 22 91ZM52 55C39 37 47 22 64 23C71 39 66 50 52 55ZM83 27C78 9 91 2 105 10C105 25 96 31 83 27ZM74 90C58 72 65 58 83 59C91 75 85 86 74 90Z"/></g><g fill="#e9d7a9" stroke="#a77d39" stroke-width="1.6"><circle cx="30" cy="57" r="7"/><circle cx="64" cy="23" r="7"/><circle cx="105" cy="10" r="7"/><circle cx="83" cy="59" r="7"/></g><g fill="#879875" stroke="#6d805e" stroke-width="1.2"><path d="M42 77Q17 64 19 91Q37 94 42 77ZM92 47Q93 25 115 31Q113 49 92 47ZM58 105Q35 95 34 119Q51 122 58 105Z"/></g></svg>
+<svg class="floral-corner tr" viewBox="0 0 150 150"><g fill="none" stroke="#a77d39" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M142 112C123 83 112 48 57 14M138 139C113 111 93 84 30 72M128 91C140 73 136 61 120 57C110 69 114 82 128 91ZM98 55C111 37 103 22 86 23C79 39 84 50 98 55ZM67 27C72 9 59 2 45 10C45 25 54 31 67 27ZM76 90C92 72 85 58 67 59C59 75 65 86 76 90Z"/></g><g fill="#e9d7a9" stroke="#a77d39" stroke-width="1.6"><circle cx="120" cy="57" r="7"/><circle cx="86" cy="23" r="7"/><circle cx="45" cy="10" r="7"/><circle cx="67" cy="59" r="7"/></g><g fill="#879875" stroke="#6d805e" stroke-width="1.2"><path d="M108 77Q133 64 131 91Q113 94 108 77ZM58 47Q57 25 35 31Q37 49 58 47ZM92 105Q115 95 116 119Q99 122 92 105Z"/></g></svg>
+<svg class="floral-corner bl" viewBox="0 0 150 150"><g fill="none" stroke="#a77d39" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 38C27 67 38 102 93 136M12 11C37 39 57 66 120 78M22 59C10 77 14 89 30 93C40 81 36 68 22 59ZM52 95C39 113 47 128 64 127C71 111 66 100 52 95ZM83 123C78 141 91 148 105 140C105 125 96 119 83 123Z"/></g><g fill="#e9d7a9" stroke="#a77d39" stroke-width="1.6"><circle cx="30" cy="93" r="7"/><circle cx="64" cy="127" r="7"/><circle cx="105" cy="140" r="7"/></g><g fill="#879875" stroke="#6d805e" stroke-width="1.2"><path d="M42 73Q17 86 19 59Q37 56 42 73ZM92 103Q93 125 115 119Q113 101 92 103Z"/></g></svg>
+<svg class="floral-corner br" viewBox="0 0 150 150"><g fill="none" stroke="#a77d39" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M142 38C123 67 112 102 57 136M138 11C113 39 93 66 30 78M128 59C140 77 136 89 120 93C110 81 114 68 128 59ZM98 95C111 113 103 128 86 127C79 111 84 100 98 95ZM67 123C72 141 59 148 45 140C45 125 54 119 67 123Z"/></g><g fill="#e9d7a9" stroke="#a77d39" stroke-width="1.6"><circle cx="120" cy="93" r="7"/><circle cx="86" cy="127" r="7"/><circle cx="45" cy="140" r="7"/></g><g fill="#879875" stroke="#6d805e" stroke-width="1.2"><path d="M108 73Q133 86 131 59Q113 56 108 73ZM58 103Q57 125 35 119Q37 101 58 103Z"/></g></svg>
+</div>
 <div class="side-vine left" aria-hidden="true"></div><div class="side-vine right" aria-hidden="true"></div>
 <header class="intro reveal"><div class="eyebrow">॥ श्री गणेशाय नमः ॥</div><div class="ganesha" aria-hidden="true">ॐ</div><div class="eyebrow">Wedding invitation</div><h2>Deeksha <span>&amp;</span> Adesh</h2><div class="date">Saturday &amp; Sunday · 20–21 February 2027</div><div class="ornament">✦</div><p class="intro-copy">Together with our families, we request the pleasure of your presence and blessings as we begin our new journey together.</p></header>
 <section>
@@ -857,32 +898,39 @@ body{background:linear-gradient(135deg,#9cab8e 0%,#829474 52%,#b7c1a7 100%)!impo
   document.body.style.overflow='hidden';
   enter.addEventListener('click',function(){
     var shower=document.createElement('div');
-    shower.className='flower-shower';
+    shower.className='garland-shower';
     shower.setAttribute('aria-hidden','true');
     document.body.appendChild(shower);
+    var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var garlands=['🌼\n🌿\n🌼\n🌿\n🌼','🌸\n🌿\n🌼\n🌿\n🌸','🪷\n🌿\n🌼\n🌿\n🪷','🌼\n🌿\n🌸\n🌿\n🌼','🌸\n🌿\n🌼\n🌿\n🌸'];
+    for(var i=0;i<garlands.length;i++){
+      var strand=document.createElement('span');
+      strand.className='garland-drop';
+      strand.textContent=garlands[i];
+      strand.style.setProperty('--gx',(8+i*21)+'%');
+      strand.style.setProperty('--gd',(reduced?1:5.4+Math.random()*1.8)+'s');
+      strand.style.setProperty('--delay',(i*.18)+'s');
+      strand.style.setProperty('--sway',(Math.random()*100-50)+'px');
+      shower.appendChild(strand);
+    }
     var blooms=['✿','❀','✽','❁','✾'];
     var tones=['#b98532','#e8ca83','#c77b69','#f6e8c5','#d9b56d'];
-    var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var count=reduced?14:46;
-    for(var i=0;i<count;i++){
+    for(var j=0;j<(reduced?8:42);j++){
       var petal=document.createElement('span');
       petal.className='shower-petal';
-      petal.textContent=blooms[i%blooms.length];
+      petal.textContent=blooms[j%blooms.length];
       petal.style.setProperty('--x',(Math.random()*96+2)+'%');
-      petal.style.setProperty('--size',(reduced?12:17+Math.random()*12)+'px');
-      petal.style.setProperty('--duration',(reduced?2.8:4.5+Math.random()*2.4)+'s');
-      petal.style.setProperty('--delay',(Math.random()*(reduced?.25:1.1))+'s');
-      petal.style.setProperty('--drift',(Math.random()*130-65)+'px');
-      petal.style.setProperty('--petal',tones[i%tones.length]);
+      petal.style.setProperty('--size',(14+Math.random()*16)+'px');
+      petal.style.setProperty('--duration',(reduced?1:4.2+Math.random()*2.8)+'s');
+      petal.style.setProperty('--delay',(Math.random()*(reduced?.1:1.4))+'s');
+      petal.style.setProperty('--drift',(Math.random()*150-75)+'px');
+      petal.style.setProperty('--petal',tones[j%tones.length]);
       shower.appendChild(petal);
     }
-    window.setTimeout(function(){shower.remove();},reduced?3600:8200);
+    window.setTimeout(function(){shower.remove();},reduced?1300:9000);
     cover.classList.add('is-hidden');
     document.body.style.overflow='';
-    window.setTimeout(function(){
-      cover.setAttribute('aria-hidden','true');
-      window.scrollTo({top:0,behavior:'instant'});
-    },1150);
+    window.setTimeout(function(){cover.setAttribute('aria-hidden','true');window.scrollTo({top:0,behavior:'instant'});},1150);
   });
   var items=document.querySelectorAll('.reveal');
   if('IntersectionObserver' in window){
