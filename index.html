@@ -150,6 +150,38 @@ body{background:linear-gradient(135deg,#c5cfb8 0%,#aab99a 48%,#dce2d1 100%);back
 }
 @media(max-width:360px){.invitation .intro{padding-left:19px;padding-right:19px}.invitation .intro-copy{font-size:1.04rem}}
 
+
+/* Floral frame details, festive petal shower and softer opening motion */
+.cover{transition:opacity 1.35s cubic-bezier(.22,.72,.2,1),visibility 1.35s ease}
+.cover.is-hidden .cover-frame{transform:translateY(-10px) scale(1.025);opacity:0}
+.cover-frame{border:1.5px solid #c49a50;outline:1px solid rgba(255,239,197,.78);outline-offset:-9px;transition:transform 1.35s cubic-bezier(.22,.72,.2,1),opacity 1.2s ease}
+.cover-frame:before,.cover-frame:after{content:"❀  ❧";font-size:clamp(2.7rem,8vw,4.8rem);letter-spacing:-.28em;color:#f0d18e;opacity:.88;text-shadow:0 1px 1px rgba(73,83,48,.25)}
+.cover-frame:before{top:12px;left:17px;transform:rotate(-35deg)}
+.cover-frame:after{bottom:12px;right:17px;transform:rotate(145deg)}
+.invitation{border:1.5px solid #bd9145}
+.invitation:before{inset:10px;border:1.5px solid rgba(173,132,54,.62);background:linear-gradient(#bd9145,#bd9145) left top/44px 2px no-repeat,linear-gradient(#bd9145,#bd9145) right top/44px 2px no-repeat,linear-gradient(#bd9145,#bd9145) left bottom/44px 2px no-repeat,linear-gradient(#bd9145,#bd9145) right bottom/44px 2px no-repeat}
+.invitation .intro, .invitation section,.invitation footer{position:relative}
+.invitation .intro:before,.invitation .intro:after,.invitation section:before,.invitation section:after,.invitation footer:before,.invitation footer:after{content:"❀";position:absolute;color:#b58d4b;font-size:1.25rem;line-height:1;opacity:.78;pointer-events:none}
+.invitation .intro:before,.invitation section:before,.invitation footer:before{top:17px;left:19px}
+.invitation .intro:after,.invitation section:after,.invitation footer:after{bottom:17px;right:19px}
+.invitation .event{outline:1px solid rgba(189,145,69,.18);outline-offset:-5px}
+.invitation .event:before{content:"✿";top:8px;right:11px;color:#b58d4b;font-size:1rem}
+.invitation .family{position:relative;outline:1px solid rgba(189,145,69,.25);outline-offset:-5px}
+.invitation .venue{position:relative;outline:1px solid rgba(189,145,69,.25);outline-offset:-6px}
+.flower-shower{position:fixed;inset:0;z-index:20;overflow:hidden;pointer-events:none}
+.shower-petal{position:absolute;top:-48px;left:var(--x);font-size:var(--size);color:var(--petal);opacity:0;animation:petal-fall var(--duration) cubic-bezier(.25,.55,.45,1) var(--delay) forwards;filter:drop-shadow(0 2px 2px rgba(67,57,35,.12))}
+@keyframes petal-fall{0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0}10%{opacity:.92}55%{transform:translate3d(var(--drift),52vh,0) rotate(230deg);opacity:.88}100%{transform:translate3d(calc(var(--drift) * -1),110vh,0) rotate(560deg);opacity:0}}
+@media(max-width:640px){
+ .invitation:before{inset:6px}
+ .invitation .intro:before,.invitation section:before,.invitation footer:before{top:12px;left:12px}
+ .invitation .intro:after,.invitation section:after,.invitation footer:after{bottom:12px;right:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .cover,.cover-frame{transition:none!important}
+ .cover.is-hidden .cover-frame{transform:none}
+ .flower-shower{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -199,6 +231,28 @@ body{background:linear-gradient(135deg,#c5cfb8 0%,#aab99a 48%,#dce2d1 100%);back
   var enter=document.getElementById('enter-invitation');
   document.body.style.overflow='hidden';
   enter.addEventListener('click',function(){
+    // A brief, gentle shower of rose and marigold petals welcomes guests.
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      var shower=document.createElement('div');
+      shower.className='flower-shower';
+      shower.setAttribute('aria-hidden','true');
+      document.body.appendChild(shower);
+      var blooms=['✿','❀','✽','❁'];
+      var tones=['#d7a34d','#f0d9a4','#c77b69','#e8c98c'];
+      for(var i=0;i<24;i++){
+        var petal=document.createElement('span');
+        petal.className='shower-petal';
+        petal.textContent=blooms[i%blooms.length];
+        petal.style.setProperty('--x',(Math.random()*100)+'%');
+        petal.style.setProperty('--size',(12+Math.random()*13)+'px');
+        petal.style.setProperty('--duration',(3.8+Math.random()*2.4)+'s');
+        petal.style.setProperty('--delay',(Math.random()*.9)+'s');
+        petal.style.setProperty('--drift',(Math.random()*100-50)+'px');
+        petal.style.setProperty('--petal',tones[i%tones.length]);
+        shower.appendChild(petal);
+      }
+      window.setTimeout(function(){shower.remove();},7600);
+    }
     cover.classList.add('is-hidden');
     document.body.style.overflow='';
     window.setTimeout(function(){
