@@ -460,6 +460,21 @@ body{color:#263629}
  .invitation:before{left:14px!important;right:14px!important;height:68px!important;background-size:100% 100%!important}
 }
 
+
+/* Subtle botanical accents: background-level decoration, never competing with copy */
+.invitation:before,.invitation:after{opacity:.32!important}
+.invitation .side-vine{opacity:.28!important}
+.invitation .intro:before,.invitation .intro:after,
+.invitation section:before,.invitation section:after,
+.invitation footer:before,.invitation footer:after{opacity:.24!important}
+.invitation:before,.invitation:after{height:clamp(48px,7vw,72px)!important}
+.invitation .side-vine{width:clamp(24px,3.5vw,38px)!important}
+.invitation .event,.invitation .family,.invitation .venue{box-shadow:0 2px 9px rgba(48,64,40,.045)!important}
+@media(max-width:620px){
+ .invitation:before,.invitation:after{height:48px!important}
+ .invitation .side-vine{width:22px!important;opacity:.22!important}
+}
+
 </style>
 </head>
 <body>
