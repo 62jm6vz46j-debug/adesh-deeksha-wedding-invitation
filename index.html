@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#879b82">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#a9b796">
 <meta name="description" content="Join the Beniwal and Saini families to celebrate Deeksha and Adesh on 20–21 February 2027 in Kashipur, Uttarakhand.">
 <meta property="og:type" content="website"><meta property="og:title" content="Deeksha & Adesh — Wedding Invitation"><meta property="og:description" content="With the blessings of the Beniwal and Saini families, join us on 20–21 February 2027.">
 <title>Deeksha &amp; Adesh — Wedding Invitation</title>
@@ -112,6 +112,44 @@ body{background:linear-gradient(135deg,#aab697 0%,#899b7d 48%,#d9ddc7 100%);back
 }
 @media(prefers-reduced-motion:reduce){.reveal{transform:none;transition:none!important}.event{transition:none!important}}
 
+
+/* Final palette and first-viewport composition */
+:root{--sage:#aab99a;--sage-mid:#bac5a9;--sage-pale:#dce2d1;--gold:#bd9145;--line:rgba(173,132,54,.72);--sage-deep:#40583c}
+body{background:linear-gradient(135deg,#c5cfb8 0%,#aab99a 48%,#dce2d1 100%);background-attachment:fixed}
+.cover{background:radial-gradient(ellipse at 50% 42%,rgba(195,207,178,.98),rgba(143,163,125,.99) 78%),var(--sage)}
+.cover-frame{background:linear-gradient(145deg,rgba(190,202,171,.96),rgba(151,171,132,.97));border:2px solid #c49a50;outline:1px solid rgba(255,239,197,.7)}
+.cover-frame:before,.cover-frame:after{color:#f0d18e;opacity:.75}
+.cover-ornament{color:#f1d18e;text-shadow:0 1px 0 #9b7335}
+.cover-kicker{color:#fff1cf;font-weight:600;text-shadow:0 1px 2px rgba(48,62,38,.28)}
+.cover-date{color:#fff4d9;font-weight:600;text-shadow:0 1px 2px rgba(48,62,38,.28)}
+.cover-hashtag{color:#fff4d9;font-weight:600}
+.enter-button{border:2px solid #d6ad63;box-shadow:0 4px 14px rgba(65,78,49,.18)}
+.invitation{margin:0 auto 54px;border:2px solid #c49a50}
+.invitation:before{inset:9px;border:1.5px solid rgba(189,145,69,.65)}
+.invitation .intro{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(54px + env(safe-area-inset-top)) clamp(22px,7vw,70px) calc(54px + env(safe-area-inset-bottom));background:linear-gradient(145deg,#b9c6a8 0%,#a5b493 54%,#d0d8c2 100%)}
+.invitation .intro .eyebrow{color:#40583c;font-weight:600}
+.invitation .intro .ganesha{color:#40583c}
+.invitation .intro h2{color:#293b2c}
+.invitation .intro h2 span{color:#b18437}
+.invitation .intro .date{color:#344a31;font-weight:600}
+.invitation .intro .ornament{color:#b18437;font-weight:700}
+.invitation .intro .ornament:before,.invitation .intro .ornament:after{height:2px;background:#bd9145}
+.invitation .intro-copy{color:#344332}
+.invitation .section-title{color:#293b2c}
+.invitation .kicker,.invitation .day-heading{color:#40583c;font-weight:600}
+.invitation .ornament{color:#ad8035;text-shadow:0 1px 0 #f5e5bf}
+.invitation .ornament:before,.invitation .ornament:after{height:1.5px;background:rgba(173,128,53,.65)}
+.invitation .event,.invitation .family,.invitation .venue{border:1.5px solid rgba(173,132,54,.62)}
+.invitation footer{border-top:1.5px solid rgba(173,132,54,.62)}
+@media(max-width:640px){
+ .invitation{width:100%;margin:0 auto 22px;border-left:0;border-right:0}
+ .invitation:before{inset:6px}
+ .invitation .intro{min-height:100svh;padding:calc(44px + env(safe-area-inset-top)) 24px calc(44px + env(safe-area-inset-bottom))}
+ .invitation .intro h2{font-size:clamp(2.45rem,10vw,3.5rem)}
+ .invitation .intro-copy{max-width:34rem}
+}
+@media(max-width:360px){.invitation .intro{padding-left:19px;padding-right:19px}.invitation .intro-copy{font-size:1.04rem}}
+
 </style>
 </head>
 <body>
@@ -126,7 +164,6 @@ body{background:linear-gradient(135deg,#aab697 0%,#899b7d 48%,#d9ddc7 100%);back
     <button class="enter-button" id="enter-invitation" type="button">Open Invitation&nbsp; ✦</button>
   </div>
 </div>
-<div class="intro-screen" id="intro-screen" aria-hidden="true"><div class="cover-frame"><div class="cover-kicker">The celebration of a lifetime</div><div class="cover-ornament" aria-hidden="true">❧ ॐ ❧</div><div class="cover-kicker">Together with our families</div><h1>Deeksha<span>&amp;</span>Adesh</h1><div class="cover-date">20 &amp; 21 February 2027</div><div class="cover-hashtag">With love, joy &amp; blessings</div></div></div>
 <main class="invitation" id="invitation">
 <header class="intro reveal"><div class="eyebrow">॥ श्री गणेशाय नमः ॥</div><div class="ganesha" aria-hidden="true">ॐ</div><div class="eyebrow">Wedding invitation</div><h2>Deeksha <span>&amp;</span> Adesh</h2><div class="date">Saturday &amp; Sunday · 20–21 February 2027</div><div class="ornament">✦</div><p class="intro-copy">Together with our families, we request the pleasure of your presence and blessings as we begin our new journey together.</p></header>
 <section>
@@ -160,22 +197,14 @@ body{background:linear-gradient(135deg,#aab697 0%,#899b7d 48%,#d9ddc7 100%);back
 (function(){
   var cover=document.getElementById('cover');
   var enter=document.getElementById('enter-invitation');
-  var introScreen=document.getElementById('intro-screen');
   document.body.style.overflow='hidden';
   enter.addEventListener('click',function(){
-    // Crossfade directly from the cover into the short intro card.
-    introScreen.setAttribute('aria-hidden','false');
-    introScreen.classList.remove('is-hidden');
-    requestAnimationFrame(function(){introScreen.classList.add('is-visible');});
     cover.classList.add('is-hidden');
-    window.setTimeout(function(){cover.setAttribute('aria-hidden','true');},1000);
-    // Hold the intro briefly, then fade it away to reveal the invitation below.
+    document.body.style.overflow='';
     window.setTimeout(function(){
-      introScreen.classList.remove('is-visible');
-      introScreen.classList.add('is-hidden');
-      document.body.style.overflow='';
-      window.setTimeout(function(){introScreen.setAttribute('aria-hidden','true');},1000);
-    },3800);
+      cover.setAttribute('aria-hidden','true');
+      window.scrollTo({top:0,behavior:'instant'});
+    },1150);
   });
   var items=document.querySelectorAll('.reveal');
   if('IntersectionObserver' in window){
