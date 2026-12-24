@@ -713,6 +713,53 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
  .invitation .intro .ornament:before,.invitation .intro .ornament:after{width:clamp(42px,17vw,76px)!important}
 }
 
+
+/* Definitive four-edge floral frame: each edge has its own explicit artwork */
+.invitation{position:relative!important;overflow:hidden!important;isolation:isolate!important}
+.invitation:before,.invitation:after{
+ content:""!important;display:block!important;position:absolute!important;z-index:0!important;
+ left:30px!important;right:30px!important;height:58px!important;
+ background-repeat:no-repeat!important;background-position:center!important;background-size:100% 100%!important;
+ border:0!important;outline:0!important;border-radius:0!important;opacity:.82!important;
+ pointer-events:none!important;transform:none!important;
+}
+.invitation:before{top:8px!important;bottom:auto!important;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 58' fill='none'%3E%3Cpath d='M3 43C48 43 46 12 91 20s48 34 91 22 47-31 91-23 48 32 92 22 47-32 91-23 48 33 91 22 47-29 91-21 42 26 58 20' stroke='%23a77d39' stroke-width='2' stroke-linecap='round'/%3E%3Cg stroke='%23a77d39' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M48 29c-14-18-29-8-22 7 10 6 18 3 22-7Zm68 8c-3-20 14-25 23-10-4 12-13 16-23 10Zm85-15c-12-17-27-9-21 7 9 7 17 4 21-7Zm83 28c0-20 16-25 24-8-5 12-14 15-24 8Zm86-29c-11-17-26-9-20 7 9 7 17 4 20-7Zm86 28c1-20 17-24 24-7-6 11-15 14-24 7Zm86-28c-10-16-25-10-20 6 9 7 16 4 20-6Zm86 22c3-18 19-20 24-4-6 10-15 12-24 4Z'/%3E%3C/g%3E%3C/svg%3E")!important;
+}
+.invitation:after{top:auto!important;bottom:8px!important;transform:scaleY(-1)!important;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 58' fill='none'%3E%3Cpath d='M3 43C48 43 46 12 91 20s48 34 91 22 47-31 91-23 48 32 92 22 47-32 91-23 48 33 91 22 47-29 91-21 42 26 58 20' stroke='%23a77d39' stroke-width='2' stroke-linecap='round'/%3E%3Cg stroke='%23a77d39' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M48 29c-14-18-29-8-22 7 10 6 18 3 22-7Zm68 8c-3-20 14-25 23-10-4 12-13 16-23 10Zm85-15c-12-17-27-9-21 7 9 7 17 4 21-7Zm83 28c0-20 16-25 24-8-5 12-14 15-24 8Zm86-29c-11-17-26-9-20 7 9 7 17 4 20-7Zm86 28c1-20 17-24 24-7-6 11-15 14-24 7Zm86-28c-10-16-25-10-20 6 9 7 16 4 20-6Zm86 22c3-18 19-20 24-4-6 10-15 12-24 4Z'/%3E%3C/g%3E%3C/svg%3E")!important;
+}
+.invitation>.side-vine{
+ display:block!important;position:absolute!important;z-index:0!important;
+ top:66px!important;bottom:66px!important;width:34px!important;
+ opacity:.76!important;pointer-events:none!important;
+ background-repeat:repeat-y!important;background-position:center top!important;background-size:100% 190px!important;
+}
+.invitation>.side-vine.left{left:0!important;right:auto!important;transform:none!important;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 190' fill='none'%3E%3Cpath d='M32-8C7 18 39 43 17 72S10 122 31 148 24 176 10 198' stroke='%23a77d39' stroke-width='1.8' stroke-linecap='round'/%3E%3Cg stroke='%23a77d39' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M22 20C7 3 0 17 8 29c8 3 12-1 14-9Zm10 39C16 43 9 56 19 69c8 1 12-4 13-10ZM17 101C1 84-5 98 5 110c8 2 12-3 12-9Zm5 42C6 128 1 142 11 154c7 0 11-4 11-9Z'/%3E%3C/g%3E%3C/svg%3E")!important}
+.invitation>.side-vine.right{right:0!important;left:auto!important;transform:scaleX(-1)!important;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 190' fill='none'%3E%3Cpath d='M32-8C7 18 39 43 17 72S10 122 31 148 24 176 10 198' stroke='%23a77d39' stroke-width='1.8' stroke-linecap='round'/%3E%3Cg stroke='%23a77d39' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M22 20C7 3 0 17 8 29c8 3 12-1 14-9Zm10 39C16 43 9 56 19 69c8 1 12-4 13-10ZM17 101C1 84-5 98 5 110c8 2 12-3 12-9Zm5 42C6 128 1 142 11 154c7 0 11-4 11-9Z'/%3E%3C/g%3E%3C/svg%3E")!important}
+.invitation>.intro,.invitation>section,.invitation>footer{position:relative!important;z-index:1!important}
+.invitation .intro{padding-left:clamp(34px,6vw,64px)!important;padding-right:clamp(34px,6vw,64px)!important}
+.invitation>section{padding-left:clamp(38px,5vw,58px)!important;padding-right:clamp(38px,5vw,58px)!important}
+.invitation footer{padding-left:36px!important;padding-right:36px!important}
+.invitation .intro .ornament{width:min(100%,390px)!important}
+.invitation .intro .ornament:before,.invitation .intro .ornament:after{flex:1 1 0!important;min-width:0!important}
+@media(max-width:640px){
+ .invitation:before,.invitation:after{left:18px!important;right:18px!important;height:42px!important;opacity:.8!important}
+ .invitation>.side-vine{width:24px!important;top:54px!important;bottom:54px!important;opacity:.68!important}
+ .invitation .intro{padding-left:32px!important;padding-right:32px!important}
+ .invitation>section{padding-left:32px!important;padding-right:32px!important}
+ .invitation footer{padding-left:28px!important;padding-right:28px!important}
+ .invitation .intro .ornament{gap:12px!important}
+}
+@media(max-width:360px){
+ .invitation:before,.invitation:after{left:12px!important;right:12px!important;height:34px!important}
+ .invitation>.side-vine{width:18px!important}
+ .invitation .intro{padding-left:26px!important;padding-right:26px!important}
+ .invitation>section{padding-left:26px!important;padding-right:26px!important}
+}
+
 </style>
 </head>
 <body>
