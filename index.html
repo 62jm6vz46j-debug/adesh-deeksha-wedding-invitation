@@ -856,6 +856,41 @@ body{background:linear-gradient(135deg,#9cab8e 0%,#829474 52%,#b7c1a7 100%)!impo
 @keyframes petal-fall{0%{transform:translate3d(0,-5vh,0) rotate(0) scale(.7);opacity:0}12%{opacity:.95}55%{transform:translate3d(var(--drift),55vh,0) rotate(300deg) scale(1);opacity:.95}100%{transform:translate3d(calc(var(--drift) * -.55),112vh,0) rotate(680deg) scale(.8);opacity:0}}
 @media(prefers-reduced-motion:reduce){.garland-drop,.shower-petal{display:none!important}}
 
+
+/* Motion-only refinement: cinematic landing, floral meteor shower, gentle scroll reveals */
+.cover-frame{animation:landing-arrive 1.35s cubic-bezier(.18,.72,.2,1) both}
+.cover-frame>*{animation:landing-detail 1s cubic-bezier(.2,.7,.2,1) both}
+.cover-frame>*:nth-child(1){animation-delay:.12s}
+.cover-frame>*:nth-child(2){animation-delay:.22s}
+.cover-frame>*:nth-child(3){animation-delay:.32s}
+.cover-frame>*:nth-child(4){animation-delay:.42s}
+.cover-frame>*:nth-child(5){animation-delay:.52s}
+.cover-frame>*:nth-child(6){animation-delay:.62s}
+@keyframes landing-arrive{from{opacity:0;transform:translateY(26px) scale(.965);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes landing-detail{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.cover.is-hidden .cover-frame{transform:scale(.97) translateY(-12px);filter:blur(3px)}
+.cover{transition:opacity 1.2s cubic-bezier(.22,.72,.2,1),visibility 1.2s ease}
+.enter-button{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,background .35s ease}
+.enter-button:active{transform:scale(.97)}
+/* Meteor-like flower shower: blossoms streak diagonally across the viewport */
+.flower-meteor-field{position:fixed;inset:0;z-index:99999;overflow:hidden;pointer-events:none;contain:strict}
+.flower-meteor{position:absolute;left:var(--start-x);top:var(--start-y);width:var(--trail);height:var(--trail);opacity:0;transform:translate3d(0,0,0) rotate(var(--angle));animation:flower-meteor-flight var(--flight) cubic-bezier(.18,.56,.35,1) var(--delay) both;will-change:transform,opacity}
+.flower-meteor:before{content:"";position:absolute;width:100%;height:100%;border-radius:50%;background:radial-gradient(ellipse at 50% 90%,rgba(255,241,197,.0) 0%,rgba(255,235,177,.18) 38%,rgba(255,235,177,.55) 72%,rgba(255,235,177,0) 100%);transform:rotate(35deg) scaleX(.42);filter:blur(2px)}
+.flower-meteor:after{content:var(--flower);position:absolute;inset:0;display:grid;place-items:center;font-family:Georgia,serif;font-size:var(--flower-size);line-height:1;color:var(--flower-color);text-shadow:0 1px 4px rgba(67,53,29,.24),0 0 9px rgba(255,241,198,.55);filter:drop-shadow(0 0 4px rgba(255,236,181,.35))}
+@keyframes flower-meteor-flight{0%{opacity:0;transform:translate3d(0,0,0) rotate(var(--angle)) scale(.35)}9%{opacity:1}72%{opacity:.96}100%{opacity:0;transform:translate3d(var(--travel-x),var(--travel-y),0) rotate(calc(var(--angle) + 240deg)) scale(1.08)}}
+.flower-meteor.sparkle{width:5px;height:5px;border-radius:50%;background:#fff0c2;box-shadow:0 0 9px 3px rgba(255,229,165,.65);animation-name:meteor-sparkle}
+@keyframes meteor-sparkle{0%{opacity:0;transform:translate3d(0,0,0) scale(.2)}15%{opacity:.9}100%{opacity:0;transform:translate3d(var(--travel-x),var(--travel-y),0) scale(.05)}}
+.reveal{opacity:0;transform:translate3d(0,28px,0) scale(.99);filter:blur(2px);transition:opacity .85s ease,transform .95s cubic-bezier(.16,.72,.18,1),filter .85s ease;transition-delay:var(--reveal-delay,0ms);will-change:opacity,transform}
+.reveal.is-visible{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0);will-change:auto}
+.event.reveal:nth-child(2){--reveal-delay:90ms}
+.event.reveal:nth-child(3){--reveal-delay:180ms}
+.event.reveal:nth-child(4){--reveal-delay:270ms}
+@media(prefers-reduced-motion:reduce){
+ .cover-frame,.cover-frame>*,.reveal,.flower-meteor{animation:none!important;transition:none!important;filter:none!important}
+ .cover-frame>*,.reveal{opacity:1!important;transform:none!important}
+ .flower-meteor-field{display:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -913,43 +948,41 @@ body{background:linear-gradient(135deg,#9cab8e 0%,#829474 52%,#b7c1a7 100%)!impo
   enter.addEventListener('click',function(){
     var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(!reduced){
-      var shower=document.createElement('div');
-      shower.className='garland-shower';
-      shower.setAttribute('aria-hidden','true');
-      document.body.appendChild(shower);
-      var colors=['#d99a24','#f0c45d','#fff0c8','#c87958','#e6b84e','#f4dfaa'];
-      for(var i=0;i<7;i++){
-        var strand=document.createElement('div');
-        strand.className='garland-drop';
-        strand.style.setProperty('--gx',(7+i*14.3)+'%');
-        strand.style.setProperty('--gd',(6.2+Math.random()*1.8)+'s');
-        strand.style.setProperty('--delay',(i*.16)+'s');
-        strand.style.setProperty('--bloom',colors[i%colors.length]);
-        for(var k=0;k<10;k++){
-          var flower=document.createElement('span');
-          flower.className='garland-bloom';
-          flower.textContent=k%3===0?'✿':'❀';
-          flower.style.setProperty('--bloom',colors[(i+k)%colors.length]);
-          strand.appendChild(flower);
-          if(k<9){var leaf=document.createElement('span');leaf.className='garland-leaf';leaf.textContent=k%2?'❧':'✦';strand.appendChild(leaf);}
-        }
-        shower.appendChild(strand);
+      var field=document.createElement('div');
+      field.className='flower-meteor-field';
+      field.setAttribute('aria-hidden','true');
+      document.body.appendChild(field);
+      var flowers=['✿','❀','✽','✾','❁','✿','❀'];
+      var colors=['#e6a33b','#f5d98f','#fff1cf','#d98b72','#c5a5b7','#e9c36b'];
+      for(var i=0;i<58;i++){
+        var meteor=document.createElement('span');
+        meteor.className='flower-meteor';
+        var diagonal=(i%3===0)?-1:1;
+        meteor.style.setProperty('--start-x',(Math.random()*112-6)+'vw');
+        meteor.style.setProperty('--start-y',(Math.random()*72-28)+'vh');
+        meteor.style.setProperty('--travel-x',(diagonal*(18+Math.random()*48))+'vw');
+        meteor.style.setProperty('--travel-y',(35+Math.random()*82)+'vh');
+        meteor.style.setProperty('--trail',(16+Math.random()*22)+'px');
+        meteor.style.setProperty('--flower-size',(15+Math.random()*17)+'px');
+        meteor.style.setProperty('--flower',"'"+flowers[i%flowers.length]+"'");
+        meteor.style.setProperty('--flower-color',colors[i%colors.length]);
+        meteor.style.setProperty('--angle',(diagonal===1?25:-25)+'deg');
+        meteor.style.setProperty('--flight',(2.8+Math.random()*2.6)+'s');
+        meteor.style.setProperty('--delay',(Math.random()*1.5)+'s');
+        field.appendChild(meteor);
       }
-      var blooms=['✿','❀','✽','❁','✾'];
-      var tones=['#d99a24','#f0c45d','#c87958','#fff0c8','#e6b84e'];
-      for(var j=0;j<54;j++){
-        var petal=document.createElement('span');
-        petal.className='shower-petal';
-        petal.textContent=blooms[j%blooms.length];
-        petal.style.setProperty('--x',(Math.random()*98+1)+'%');
-        petal.style.setProperty('--size',(13+Math.random()*17)+'px');
-        petal.style.setProperty('--duration',(5+Math.random()*3.2)+'s');
-        petal.style.setProperty('--delay',(Math.random()*1.8)+'s');
-        petal.style.setProperty('--drift',(Math.random()*170-85)+'px');
-        petal.style.setProperty('--petal',tones[j%tones.length]);
-        shower.appendChild(petal);
+      for(var j=0;j<34;j++){
+        var spark=document.createElement('span');
+        spark.className='flower-meteor sparkle';
+        spark.style.setProperty('--start-x',(Math.random()*100)+'vw');
+        spark.style.setProperty('--start-y',(Math.random()*55-15)+'vh');
+        spark.style.setProperty('--travel-x',(Math.random()*34-17)+'vw');
+        spark.style.setProperty('--travel-y',(35+Math.random()*70)+'vh');
+        spark.style.setProperty('--flight',(2.4+Math.random()*2.2)+'s');
+        spark.style.setProperty('--delay',(Math.random()*1.8)+'s');
+        field.appendChild(spark);
       }
-      window.setTimeout(function(){shower.remove();},10500);
+      window.setTimeout(function(){field.remove();},7600);
     }
     cover.classList.add('is-hidden');
     document.body.style.overflow='';
