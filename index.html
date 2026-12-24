@@ -182,6 +182,32 @@ body{background:linear-gradient(135deg,#c5cfb8 0%,#aab99a 48%,#dce2d1 100%);back
  .flower-shower{display:none}
 }
 
+
+/* Global readability pass: high-contrast text on every invitation surface */
+body{color:#263629}
+.cover-frame{color:#fff8e8}
+.cover .cover-kicker,.cover .cover-date,.cover .cover-hashtag,.cover .cover-frame h1{color:#fff8e8!important;text-shadow:0 1px 3px rgba(28,39,25,.58)}
+.cover .cover-kicker{font-weight:700;letter-spacing:.18em}
+.cover .cover-date,.cover .cover-hashtag{font-weight:700}
+.cover .enter-button{background:#354b32!important;color:#fff!important;border:2px solid #e0bd78}
+.invitation{color:#263629}
+.invitation .intro,.invitation section,.invitation footer{color:#263629}
+.invitation .intro h2,.invitation .section-title,.invitation h3,.invitation .day-heading,.invitation .family h3,.invitation .venue h3{color:#263b2b!important}
+.invitation .intro .eyebrow,.invitation .kicker,.invitation .date,.invitation .day-heading span{color:#354d35!important;font-weight:700}
+.invitation .intro-copy,.invitation p,.invitation .event p,.invitation .family p,.invitation .venue p,.invitation footer p{color:#303f31!important}
+.invitation .event-name,.invitation .event .time,.invitation .dresscode,.invitation .venue a,.invitation footer strong{color:#304a31!important;font-weight:700}
+.invitation .event{background:linear-gradient(145deg,#fbfaf2,#e7eddd)!important}
+.invitation .family,.invitation .venue{background:#f8f7ee!important}
+.invitation section:nth-of-type(even){background:#e8eddf!important}
+.invitation footer{background:#dce5d2!important}
+.invitation .ornament,.invitation .event:before,.invitation section:before,.invitation section:after{color:#9b702e!important}
+.invitation a{color:#304a31!important;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.invitation .event,.invitation .family,.invitation .venue{border-color:#ad843e!important}
+@media(prefers-contrast:more){
+ .invitation p,.invitation span,.invitation a{color:#1d2d20!important}
+ .cover .cover-kicker,.cover .cover-date,.cover .cover-hashtag{ text-shadow:0 1px 4px #1c2719}
+}
+
 </style>
 </head>
 <body>
