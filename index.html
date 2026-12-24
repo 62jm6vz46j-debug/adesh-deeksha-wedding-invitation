@@ -247,6 +247,25 @@ body{color:#263629}
   .invitation .day-block .day-heading{margin-bottom:18px;padding-bottom:12px}
 }
 
+
+/* Clear, polished venue directions button */
+.invitation .venue .venue-action{margin:22px 0 8px}
+.invitation .venue a.directions-button{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ min-width:190px;min-height:48px;padding:13px 25px;
+ border:1.5px solid #a77c37;border-radius:4px;
+ background:linear-gradient(135deg,#526b43,#3d5637);
+ color:#fff9e9!important;text-decoration:none!important;
+ font-family:Inter,Arial,sans-serif;font-size:.78rem;font-weight:700;
+ letter-spacing:.12em;text-transform:uppercase;
+ box-shadow:0 5px 14px rgba(48,64,40,.16);
+ transition:transform .25s ease,box-shadow .25s ease,background .25s ease
+}
+.invitation .venue a.directions-button:after{content:"↗";font-size:1rem;color:#f1d18e}
+.invitation .venue a.directions-button:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(48,64,40,.22);background:linear-gradient(135deg,#60794e,#435f3b)}
+.invitation .venue a.directions-button:focus-visible{outline:3px solid #bd9145;outline-offset:3px}
+@media(max-width:420px){.invitation .venue a.directions-button{width:min(100%,280px)}}
+
 </style>
 </head>
 <body>
@@ -287,7 +306,7 @@ body{color:#263629}
 <div class="family reveal"><h3>Deeksha Saini</h3><p>Daughter of<br>Mrs. Asha Rani Saini &amp; Mr. Ram Autar Singh Saini</p></div>
 <div class="family reveal"><h3>Adesh Beniwal</h3><p>Son of<br>Mrs. Anuradha Beniwal &amp; Mr. Suresh Beniwal</p></div>
 </div></section>
-<section><div class="kicker reveal">We await your presence</div><h2 class="section-title reveal">The venue</h2><div class="venue reveal"><h3>The Prince Palace</h3><p>Kundeshwari Road<br>Kashipur, Uttarakhand</p><p><a href="https://maps.app.goo.gl/L7epYZX3JRHrdPC87?g_st=iw" target="_blank" rel="noopener">View venue on Google Maps ↗</a></p><p>All wedding events will be held here.</p></div></section>
+<section><div class="kicker reveal">We await your presence</div><h2 class="section-title reveal">The venue</h2><div class="venue reveal"><h3>The Prince Palace</h3><p>Kundeshwari Road<br>Kashipur, Uttarakhand</p><p class="venue-action"><a class="directions-button" href="https://maps.app.goo.gl/L7epYZX3JRHrdPC87?g_st=iw" target="_blank" rel="noopener">Get Directions</a></p><p>All wedding events will be held here.</p></div></section>
 <footer><div class="ornament">✦</div><p>Joyously awaiting to share our happiness</p><strong>The Beniwal &amp; Saini Families</strong></footer>
 </main>
 <script>
