@@ -1007,24 +1007,24 @@ body{background:linear-gradient(135deg,#9cab8e 0%,#829474 52%,#b7c1a7 100%)!impo
       field.setAttribute('aria-hidden','true');
       document.body.appendChild(field);
       var colors=['#e69a32','#f0b84f','#d98272','#c96f61','#f2d9a0','#fff0d0'];
-      for(var i=0;i<42;i++){
+      for(var i=0;i<90;i++){
         var petal=document.createElement('span');
         petal.className='falling-petal';
         petal.style.setProperty('--x',(Math.random()*104-2)+'vw');
-        petal.style.setProperty('--w',(7+Math.random()*8)+'px');
-        petal.style.setProperty('--h',(12+Math.random()*11)+'px');
+        petal.style.setProperty('--w',(6+Math.random()*10)+'px');
+        petal.style.setProperty('--h',(10+Math.random()*15)+'px');
         petal.style.setProperty('--petal-color',colors[i%colors.length]);
         petal.style.setProperty('--tilt',(Math.random()*100-50)+'deg');
-        petal.style.setProperty('--drift-a',(Math.random()*12-6)+'vw');
-        petal.style.setProperty('--drift-b',(Math.random()*18-9)+'vw');
-        petal.style.setProperty('--drift-c',(Math.random()*22-11)+'vw');
-        petal.style.setProperty('--duration',(3.6+Math.random()*.7)+'s');
-        petal.style.setProperty('--delay',(Math.random()*.3)+'s');
+        petal.style.setProperty('--drift-a',(Math.random()*34-17)+'vw');
+        petal.style.setProperty('--drift-b',(Math.random()*44-22)+'vw');
+        petal.style.setProperty('--drift-c',(Math.random()*56-28)+'vw');
+        petal.style.setProperty('--duration',(2.8+Math.random()*2.8)+'s');
+        petal.style.setProperty('--delay',(Math.random()*1.15)+'s');
         field.appendChild(petal);
       }
       // Remove the transparent overlay only after the last petal has finished.
-      window.setTimeout(function(){field.remove();},5200);
-      },3100); // Start as the curtains are nearly out of view.
+      window.setTimeout(function(){field.remove();},8500);
+      },2450); // Start earlier, while the curtain panels are still moving out.
     }
     window.setTimeout(function(){cover.setAttribute('aria-hidden','true');window.scrollTo({top:0,behavior:'instant'});},reduced?1150:1850);
   });
