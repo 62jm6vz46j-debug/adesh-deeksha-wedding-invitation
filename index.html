@@ -987,6 +987,25 @@ body{background:linear-gradient(135deg,#9cab8e 0%,#829474 52%,#b7c1a7 100%)!impo
   }
 }
 
+
+/* Keep the document locked behind the full-screen landing cover.
+   Once the cover receives .is-hidden, normal invitation scrolling resumes. */
+html:has(.cover:not(.is-hidden)),
+body:has(.cover:not(.is-hidden)) {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+body:has(.cover:not(.is-hidden)) {
+  height: 100dvh;
+  position: relative;
+}
+.cover, .intro-screen {
+  overflow: clip;
+}
+@supports not (overflow: clip) {
+  .cover, .intro-screen { overflow: hidden; }
+}
+
 </style>
 </head>
 <body>
