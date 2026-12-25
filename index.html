@@ -1005,6 +1005,7 @@ body{background:linear-gradient(135deg,#9cab8e 0%,#829474 52%,#b7c1a7 100%)!impo
       document.body.style.overflow='';
     }
     if(!reduced){
+      window.setTimeout(function(){
       var field=document.createElement('div');
       field.className='flower-meteor-field';
       field.setAttribute('aria-hidden','true');
@@ -1025,7 +1026,7 @@ body{background:linear-gradient(135deg,#9cab8e 0%,#829474 52%,#b7c1a7 100%)!impo
         meteor.style.setProperty('--flower-color',colors[i%colors.length]);
         meteor.style.setProperty('--angle',(diagonal===1?25:-25)+'deg');
         meteor.style.setProperty('--flight',(2.5+Math.random()*.5)+'s');
-        meteor.style.setProperty('--delay',(.45+Math.random()*.25)+'s');
+        meteor.style.setProperty('--delay',(Math.random()*.3)+'s');
         field.appendChild(meteor);
       }
       for(var j=0;j<34;j++){
@@ -1039,7 +1040,8 @@ body{background:linear-gradient(135deg,#9cab8e 0%,#829474 52%,#b7c1a7 100%)!impo
         spark.style.setProperty('--delay',(.45+Math.random()*.25)+'s');
         field.appendChild(spark);
       }
-      window.setTimeout(function(){field.remove();},4400);
+      window.setTimeout(function(){field.remove();},3400);
+      },3620); // Start as soon as the 3.1s curtain movement finishes.
     }
     window.setTimeout(function(){cover.setAttribute('aria-hidden','true');window.scrollTo({top:0,behavior:'instant'});},reduced?1150:1850);
   });
