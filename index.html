@@ -1024,7 +1024,7 @@ body{background:linear-gradient(135deg,#9cab8e 0%,#829474 52%,#b7c1a7 100%)!impo
       }
       // Remove the transparent overlay only after the last petal has finished.
       window.setTimeout(function(){field.remove();},8500);
-      },2450); // Start earlier, while the curtain panels are still moving out.
+      },1750); // Start early in the curtain reveal, not near its end.
     }
     window.setTimeout(function(){cover.setAttribute('aria-hidden','true');window.scrollTo({top:0,behavior:'instant'});},reduced?1150:1850);
   });
