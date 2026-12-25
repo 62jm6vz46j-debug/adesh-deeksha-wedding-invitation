@@ -995,7 +995,7 @@ body{background:linear-gradient(135deg,#9cab8e 0%,#829474 52%,#b7c1a7 100%)!impo
       document.body.appendChild(curtains);
       window.setTimeout(function(){cover.classList.add('is-hidden');document.body.style.overflow='';},420);
       window.setTimeout(function(){curtains.classList.add('is-opening');},520);
-      window.setTimeout(function(){curtains.remove();},4200);
+      window.setTimeout(function(){curtains.remove();},3620);
     }else{
       cover.classList.add('is-hidden');
       document.body.style.overflow='';
@@ -1007,23 +1007,24 @@ body{background:linear-gradient(135deg,#9cab8e 0%,#829474 52%,#b7c1a7 100%)!impo
       field.setAttribute('aria-hidden','true');
       document.body.appendChild(field);
       var colors=['#e69a32','#f0b84f','#d98272','#c96f61','#f2d9a0','#fff0d0'];
-      for(var i=0;i<64;i++){
+      for(var i=0;i<42;i++){
         var petal=document.createElement('span');
         petal.className='falling-petal';
         petal.style.setProperty('--x',(Math.random()*104-2)+'vw');
-        petal.style.setProperty('--w',(7+Math.random()*9)+'px');
-        petal.style.setProperty('--h',(12+Math.random()*13)+'px');
+        petal.style.setProperty('--w',(7+Math.random()*8)+'px');
+        petal.style.setProperty('--h',(12+Math.random()*11)+'px');
         petal.style.setProperty('--petal-color',colors[i%colors.length]);
         petal.style.setProperty('--tilt',(Math.random()*100-50)+'deg');
-        petal.style.setProperty('--drift-a',(Math.random()*16-8)+'vw');
-        petal.style.setProperty('--drift-b',(Math.random()*24-12)+'vw');
-        petal.style.setProperty('--drift-c',(Math.random()*32-16)+'vw');
-        petal.style.setProperty('--duration',(4.8+Math.random()*2.2)+'s');
-        petal.style.setProperty('--delay',(Math.random()*1.25)+'s');
+        petal.style.setProperty('--drift-a',(Math.random()*12-6)+'vw');
+        petal.style.setProperty('--drift-b',(Math.random()*18-9)+'vw');
+        petal.style.setProperty('--drift-c',(Math.random()*22-11)+'vw');
+        petal.style.setProperty('--duration',(3.1+Math.random()*.7)+'s');
+        petal.style.setProperty('--delay',(Math.random()*.45)+'s');
         field.appendChild(petal);
       }
-      window.setTimeout(function(){field.remove();},8500);
-      },4200); // Begin only after the curtain overlay has been removed.
+      // Remove the transparent overlay only after the last petal has finished.
+      window.setTimeout(function(){field.remove();},4400);
+      },3620); // Start immediately as the curtain finishes opening.
     }
     window.setTimeout(function(){cover.setAttribute('aria-hidden','true');window.scrollTo({top:0,behavior:'instant'});},reduced?1150:1850);
   });
