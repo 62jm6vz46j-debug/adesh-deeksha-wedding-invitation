@@ -873,9 +873,9 @@ body{background:linear-gradient(135deg,#9cab8e 0%,#829474 52%,#b7c1a7 100%)!impo
 .enter-button{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,background .35s ease}
 .enter-button:active{transform:scale(.97)}
 /* Soft traditional petal shower: gentle marigold, rose and ivory petals */
-.petal-shower{position:fixed;inset:0;z-index:99999;overflow:hidden;pointer-events:none;contain:strict}
-.falling-petal{position:absolute;top:-7vh;left:var(--x);width:var(--w);height:var(--h);border-radius:85% 8% 85% 8%;background:var(--petal-color);opacity:0;transform:rotate(var(--tilt));box-shadow:inset -2px -2px 3px rgba(91,57,35,.10),0 1px 3px rgba(67,53,29,.10);animation:petal-drift var(--duration) cubic-bezier(.28,.52,.48,.96) var(--delay) both;will-change:transform,opacity}
-@keyframes petal-drift{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(var(--tilt)) scale(.78)}12%{opacity:.92}48%{opacity:.88;transform:translate3d(var(--drift-a),48vh,0) rotate(calc(var(--tilt) + 190deg)) scale(1)}78%{opacity:.82;transform:translate3d(var(--drift-b),82vh,0) rotate(calc(var(--tilt) + 330deg)) scale(.96)}100%{opacity:0;transform:translate3d(var(--drift-c),112vh,0) rotate(calc(var(--tilt) + 520deg)) scale(.82)}}
+.petal-shower{position:fixed;inset:0;z-index:99999;overflow:hidden;pointer-events:none}
+.falling-petal{position:absolute;top:-12vh;left:var(--x);width:var(--w);height:var(--h);border-radius:85% 8% 85% 8%;background:var(--petal-color);opacity:0;transform:rotate(var(--tilt));box-shadow:inset -2px -2px 3px rgba(91,57,35,.10),0 1px 3px rgba(67,53,29,.10);animation:petal-drift var(--duration) linear var(--delay) both;will-change:top,transform,opacity}
+@keyframes petal-drift{0%{top:-12vh;opacity:0;transform:translateX(0) rotate(var(--tilt)) scale(.78)}10%{opacity:.92}50%{opacity:.9;transform:translateX(var(--drift-a)) rotate(calc(var(--tilt) + 180deg)) scale(1)}85%{opacity:.82;transform:translateX(var(--drift-b)) rotate(calc(var(--tilt) + 330deg)) scale(.96)}100%{top:112vh;opacity:0;transform:translateX(var(--drift-c)) rotate(calc(var(--tilt) + 520deg)) scale(.82)}}
 .reveal{opacity:0;transform:translate3d(0,28px,0) scale(.99);filter:blur(2px);transition:opacity .85s ease,transform .95s cubic-bezier(.16,.72,.18,1),filter .85s ease;transition-delay:var(--reveal-delay,0ms);will-change:opacity,transform}
 .reveal.is-visible{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0);will-change:auto}
 .event.reveal:nth-child(2){--reveal-delay:90ms}
@@ -1018,13 +1018,13 @@ body{background:linear-gradient(135deg,#9cab8e 0%,#829474 52%,#b7c1a7 100%)!impo
         petal.style.setProperty('--drift-a',(Math.random()*12-6)+'vw');
         petal.style.setProperty('--drift-b',(Math.random()*18-9)+'vw');
         petal.style.setProperty('--drift-c',(Math.random()*22-11)+'vw');
-        petal.style.setProperty('--duration',(3.1+Math.random()*.7)+'s');
-        petal.style.setProperty('--delay',(Math.random()*.45)+'s');
+        petal.style.setProperty('--duration',(3.6+Math.random()*.7)+'s');
+        petal.style.setProperty('--delay',(Math.random()*.3)+'s');
         field.appendChild(petal);
       }
       // Remove the transparent overlay only after the last petal has finished.
-      window.setTimeout(function(){field.remove();},4400);
-      },3620); // Start immediately as the curtain finishes opening.
+      window.setTimeout(function(){field.remove();},5200);
+      },3100); // Start as the curtains are nearly out of view.
     }
     window.setTimeout(function(){cover.setAttribute('aria-hidden','true');window.scrollTo({top:0,behavior:'instant'});},reduced?1150:1850);
   });
