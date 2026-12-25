@@ -899,7 +899,7 @@ body{background:linear-gradient(135deg,#9cab8e 0%,#829474 52%,#b7c1a7 100%)!impo
 </head>
 <body>
 <audio id="wedding-music" src="assets/wedding-music.mp3" preload="none" loop></audio>
-<button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Turn background music on">♫ <span id="music-label">Music: Off</span></button>
+<button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Turn background music on"><span aria-hidden="true">♫</span></button>
 <div class="cover" id="cover" role="dialog" aria-modal="true" aria-labelledby="cover-title">
   <div class="cover-frame">
     <div class="cover-kicker">With the divine blessings of Lord Ganesha</div>
@@ -952,11 +952,9 @@ body{background:linear-gradient(135deg,#9cab8e 0%,#829474 52%,#b7c1a7 100%)!impo
   var enter=document.getElementById('enter-invitation');
   var music=document.getElementById('wedding-music');
   var musicToggle=document.getElementById('music-toggle');
-  var musicLabel=document.getElementById('music-label');
   function setMusicState(playing){
     musicToggle.setAttribute('aria-pressed',playing?'true':'false');
     musicToggle.setAttribute('aria-label',playing?'Turn background music off':'Turn background music on');
-    musicLabel.textContent=playing?'Music: On':'Music: Off';
   }
   function startMusic(){
     var playback=music.play();
