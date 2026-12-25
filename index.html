@@ -899,7 +899,7 @@ body{background:linear-gradient(135deg,#9cab8e 0%,#829474 52%,#b7c1a7 100%)!impo
 </head>
 <body>
 <audio id="wedding-music" src="assets/wedding-music.mp3" preload="none" loop></audio>
-<button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Turn background music on"><span aria-hidden="true">♫</span></button>
+<button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Turn background music on"><svg id="music-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
 <div class="cover" id="cover" role="dialog" aria-modal="true" aria-labelledby="cover-title">
   <div class="cover-frame">
     <div class="cover-kicker">With the divine blessings of Lord Ganesha</div>
@@ -952,11 +952,20 @@ body{background:linear-gradient(135deg,#9cab8e 0%,#829474 52%,#b7c1a7 100%)!impo
   var enter=document.getElementById('enter-invitation');
   var music=document.getElementById('wedding-music');
   var musicToggle=document.getElementById('music-toggle');
+  var musicIcon=document.getElementById('music-icon');
+  var musicStarted=false;
   function setMusicState(playing){
     musicToggle.setAttribute('aria-pressed',playing?'true':'false');
     musicToggle.setAttribute('aria-label',playing?'Turn background music off':'Turn background music on');
+    musicIcon.innerHTML=playing
+      ? '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/>'
+      : '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6m0-6-5 6"/>';
   }
   function startMusic(){
+    if(!musicStarted){
+      try{music.currentTime=3;}catch(error){}
+      musicStarted=true;
+    }
     var playback=music.play();
     if(playback&&typeof playback.then==='function'){
       playback.then(function(){setMusicState(true);}).catch(function(){setMusicState(false);});
