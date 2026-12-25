@@ -891,9 +891,15 @@ body{background:linear-gradient(135deg,#9cab8e 0%,#829474 52%,#b7c1a7 100%)!impo
  .flower-meteor-field{display:none!important}
 }
 
+
+/* Discreet background-music control */
+.music-toggle{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:30;display:none;align-items:center;gap:8px;padding:11px 15px;border:1px solid #bd9145;border-radius:999px;background:rgba(53,75,50,.94);color:#fff7df;font:500 .68rem Inter,sans-serif;letter-spacing:.08em;box-shadow:0 5px 18px rgba(34,48,29,.22);cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.music-toggle.is-visible{display:inline-flex}.music-toggle:focus-visible{outline:3px solid #e0bd78;outline-offset:3px}
 </style>
 </head>
 <body>
+<audio id="wedding-music" src="assets/wedding-music.mp3" preload="none" loop></audio>
+<button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Turn background music on">♫ <span id="music-label">Music: Off</span></button>
 <div class="cover" id="cover" role="dialog" aria-modal="true" aria-labelledby="cover-title">
   <div class="cover-frame">
     <div class="cover-kicker">With the divine blessings of Lord Ganesha</div>
@@ -944,8 +950,27 @@ body{background:linear-gradient(135deg,#9cab8e 0%,#829474 52%,#b7c1a7 100%)!impo
 (function(){
   var cover=document.getElementById('cover');
   var enter=document.getElementById('enter-invitation');
+  var music=document.getElementById('wedding-music');
+  var musicToggle=document.getElementById('music-toggle');
+  var musicLabel=document.getElementById('music-label');
+  function setMusicState(playing){
+    musicToggle.setAttribute('aria-pressed',playing?'true':'false');
+    musicToggle.setAttribute('aria-label',playing?'Turn background music off':'Turn background music on');
+    musicLabel.textContent=playing?'Music: On':'Music: Off';
+  }
+  function startMusic(){
+    var playback=music.play();
+    if(playback&&typeof playback.then==='function'){
+      playback.then(function(){setMusicState(true);}).catch(function(){setMusicState(false);});
+    }else{setMusicState(true);}
+  }
+  musicToggle.addEventListener('click',function(){
+    if(music.paused){startMusic();}else{music.pause();setMusicState(false);}
+  });
   document.body.style.overflow='hidden';
   enter.addEventListener('click',function(){
+    musicToggle.classList.add('is-visible');
+    startMusic();
     var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(!reduced){
       var field=document.createElement('div');
